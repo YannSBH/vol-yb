@@ -236,24 +236,6 @@
   .selection .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
   .selection .total{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
 
-  .promo{
-    margin:0 0 18px;border-radius:20px;padding:20px 22px;color:#fff;position:relative;overflow:hidden;
-    background:linear-gradient(120deg,#c73e1d,#e8502f 55%,#f0762e);box-shadow:0 14px 34px rgba(232,80,47,.35);
-  }
-  .promo .kicker{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;opacity:.92}
-  .promo .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:4px}
-  .promo .pct{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.4rem,8vw,3.4rem);line-height:1}
-  .promo .route-p{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.25rem,4.5vw,1.7rem)}
-  .promo p{margin:8px 0 0;color:#ffe9e2;max-width:38em}
-  .promo .prices{margin-top:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .promo .new{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
-  .promo .old{text-decoration:line-through;opacity:.85;font-weight:700;font-variant-numeric:tabular-nums}
-  .promo .btn-promo{
-    margin-top:14px;background:#fff;color:#c73e1d;border:0;border-radius:12px;padding:12px 24px;
-    font-weight:800;min-height:3rem;font-size:1rem;
-  }
-  .promo .ex{font-size:.82rem;opacity:.9;margin-top:10px}
-  .tag.promo-tag{background:var(--coral);color:#fff}
   .toggle-all{
     margin-top:14px;width:100%;background:transparent;border:1.5px dashed var(--line);border-radius:14px;
     padding:12px;font-weight:700;color:var(--muted);min-height:3rem;
@@ -392,11 +374,6 @@
   .alert-card .rt{font-weight:800}
   .alert-card .target{font-size:1.25rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
   .alert-card .status{color:var(--muted);font-size:.88rem;margin-top:3px;max-width:34em}
-  .promo .promo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .promo .promo-actions .btn-promo{margin-top:0}
-  .promo .btn-promo-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);
-    border-radius:12px;padding:12px 20px;font-weight:800;min-height:3rem;font-size:.95rem;
-    text-decoration:none;display:inline-flex;align-items:center}
   @media (max-width:760px){
     .compare-grid{grid-template-columns:1fr}
     .compare-col .al{min-height:0}
@@ -416,6 +393,28 @@
   .install .btn-install.show{display:inline-block}
   .install .install-msg{margin-top:10px;color:var(--good);font-weight:700;font-size:.92rem}
   @media (max-width:760px){ .install{padding:14px 16px} .install img{width:48px;height:48px} }
+  details.fold{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:6px 20px 14px;margin-top:14px;box-shadow:var(--shadow)}
+  details.fold>summary{cursor:pointer;font-weight:800;font-size:1.02rem;min-height:3.2rem;
+    display:flex;align-items:center;gap:8px;list-style:none}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::after{content:"▸";margin-left:auto;color:var(--accent);font-size:1.2rem}
+  details.fold[open]>summary::after{content:"▾"}
+  details.fold .snapshot,details.fold .gateways,details.fold .panel,details.fold .install{
+    border:0;box-shadow:none;margin-top:4px;padding:6px 0 4px;background:transparent}
+  details.compare,details.depart-compare{padding:6px 20px 16px}
+  .main-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .main-actions .btn-live,.main-actions .btn-alert{justify-content:center;text-align:center;
+    min-height:3.7rem;font-size:1.05rem;padding:14px 16px}
+  .btn-live-card{min-height:3rem;padding:11px 18px;font-size:.98rem}
+  .more-options{margin-top:12px}
+  .more-options>summary{cursor:pointer;font-weight:700;color:var(--muted);min-height:2.75rem;
+    display:flex;align-items:center}
+  @media (max-width:760px){
+    .main-actions{grid-template-columns:1fr}
+    .btn-search{width:100%;min-height:3.7rem;font-size:1.1rem}
+    .quick{width:100%}
+  }
   footer{margin-top:34px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
   footer b{color:var(--ink)}
 
@@ -433,11 +432,9 @@
     .endpoint .time{font-size:1.25rem}
   }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script></head>
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icon-192.png?v=4"></head>
 <body>
 <div class="wrap">
-
-  <div id="promoBox"></div>
 
   <section class="hero">
     <svg class="arc" width="460" height="175" viewBox="0 0 460 175" aria-hidden="true">
@@ -450,10 +447,10 @@
     </svg>
     <div class="brand-row">
       <span class="brand">Vol<span class="brand-apos">'</span>YB</span>
-      <span class="badge-proto">Classement en prototype — relevé réel daté ci-dessous, prix des cartes en exemple</span>
+      <span class="badge-proto">Aucun prix inventé · vrais prix en direct</span>
     </div>
     <h1>Le vol le moins long, au meilleur prix.</h1>
-    <p class="lede">Par défaut : <b>bateau de Saint-Barth à Saint-Martin, puis vol depuis SXM</b> — souvent bien moins cher que partir de SBH, qui reste en option au cas où. On ne garde que les vols vraiment avantageux, les moins longs et les moins chers, avec un score prix + durée selon ton compromis.</p>
+    <p class="lede"><b>Bateau Saint-Barth → Saint-Martin, puis vol depuis SXM</b> (SBH en option). Choisis destination et dates : les vrais prix, réservables, s'ouvrent en direct.</p>
 
     <form class="search-card" id="searchForm">
       <div class="segmented" role="group" aria-label="Type de trajet">
@@ -461,8 +458,8 @@
         <button type="button" id="tripOne" aria-pressed="false">Aller simple</button>
       </div>
       <div class="depart-mode" role="group" aria-label="Comment partir de Saint-Barth">
-        <button type="button" id="modeBoat" aria-pressed="true">⛴ Bateau → vol depuis SXM<small>Recommandé : Gustavia → Saint-Martin en bateau, puis Juliana (SXM). Souvent moins cher.</small></button>
-        <button type="button" id="modeSbh" aria-pressed="false">✈ Vol depuis SBH<small>Au cas où : petit avion depuis Gustave III, plus cher mais sans bateau.</small></button>
+        <button type="button" id="modeBoat" aria-pressed="true">⛴ Bateau → vol depuis SXM<small>Recommandé, souvent moins cher</small></button>
+        <button type="button" id="modeSbh" aria-pressed="false">✈ Vol depuis SBH<small>Au cas où, sans bateau</small></button>
       </div>
       <div class="grid">
         <label class="f">Départ
@@ -480,6 +477,10 @@
         <label class="f">Date retour
           <input type="date" id="dateBack" />
         </label>
+      </div>
+      <details class="more-options">
+        <summary>Voyageurs et classe</summary>
+        <div class="grid2">
         <label class="f">Voyageurs
           <select id="paxSel">
             <option value="1">1 voyageur</option>
@@ -497,77 +498,33 @@
             <option value="business">Business</option>
           </select>
         </label>
-      </div>
+        </div>
+      </details>
       <div class="search-row">
         <button type="submit" class="btn-search">Rechercher</button>
         <div class="quick">
-          <span>Bateau + vol depuis SXM :</span>
+          <span>Destinations :</span>
           <button type="button" data-route="SXM-CDG">Paris</button>
           <button type="button" data-route="SXM-MIA">Miami</button>
           <button type="button" data-route="SXM-YUL">Montréal</button>
-          <button type="button" data-route="SXM-JFK">New York</button>
           <button type="button" data-route="SXM-SDQ">Saint-Domingue</button>
-          <button type="button" data-route="SBH-CDG">SBH → Paris (au cas où)</button>
         </div>
       </div>
+      <div class="main-actions">
+        <a class="btn-live" id="liveLink" href="#" target="_blank" rel="noopener">Chercher les vrais prix ↗</a>
+        <button type="button" class="btn-alert" id="alertBtn">🔔 M'avertir</button>
+      </div>
+      <p class="hint" id="liveHint" style="color:var(--muted);font-size:.88rem;margin:10px 0 0"></p>
+      <button type="button" class="btn-small" id="pinBtn" style="margin-top:10px">☆ Épingler ce trajet</button>
       <p class="form-error" id="formError" role="alert"></p>
     </form>
   </section>
 
-  <section class="install" id="installBox" aria-label="Installer Vol'YB sur le téléphone">
-    <img src="data:image/png;base64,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" alt="Icône Vol'YB" width="56" height="56" onerror="this.style.display='none'" />
-    <div>
-      <h2>📱 Installer Vol'YB sur ton téléphone</h2>
-      <p>Vol'YB peut vivre sur ton écran d'accueil comme une vraie app, en plein écran, avec son icône. Ça se fait depuis la <b>version GitHub Pages ouverte dans Chrome</b> — depuis cet aperçu Muse, Chrome ne propose pas forcément l'installation.</p>
-      <ol>
-        <li>Ouvre la <b>version GitHub Pages de Vol'YB</b> dans <b>Chrome</b> sur ton téléphone.</li>
-        <li>Touche le menu <b>⋮</b> en haut à droite.</li>
-        <li>Choisis <b>« Installer l'application »</b> — ou, si Chrome ne le propose pas, <b>« Ajouter à l'écran d'accueil »</b>.</li>
-      </ol>
-      <button type="button" class="btn-install" id="installBtn">Installer Vol'YB</button>
-      <p class="install-msg" id="installMsg" role="status"></p>
-    </div>
-  </section>
 
-  <section class="gateways" aria-label="Destinations directes depuis Saint-Barthélemy">
-    <h2>Le plan par défaut : bateau jusqu'à Saint-Martin, vol depuis SXM</h2>
-    <p>Partir en avion de SBH coûte cher : le petit avion vers Saint-Martin se paie au prix fort. <b>En bateau de Gustavia vers Marigot (côté français) ou Philipsburg (côté néerlandais), puis taxi jusqu'à l'aéroport Juliana (SXM)</b>, le vol long-courrier part souvent bien moins cher. La traversée dure <b>environ 45 à 60 minutes</b> selon la compagnie et le port (plusieurs traversées par jour, moins le dimanche — horaires et tarifs à confirmer chez la compagnie, ils changent selon la saison et la mer). À titre d'ordre de grandeur sourcé : un aller adulte Great Bay Express était affiché <b>75 $ (environ 70 €)</b> pour une traversée du 13 janvier 2027, relevé le 24 décembre 2026. Prévois large entre le bateau et le vol, et au retour le dernier bateau du soir peut imposer une nuit à Saint-Martin si le vol arrive tard.</p>
-    <p style="margin-top:8px">SBH reste disponible au cas où : la piste de Gustave III n'accueille que de petits avions, et <b>les seuls vols directs depuis Saint-Barth</b> vont vers les îles ci-dessous. Tout le reste — Paris, Miami, Montréal, <b>Saint-Domingue</b>… — passe forcément par l'une de ces îles-porte. Il n'existe par exemple <b>aucun vol direct Saint-Barth → Saint-Domingue</b>.</p>
-    <div class="ferry-links">
-      <a href="https://voy12.com/en/go-to-saint-barth/" target="_blank" rel="noopener">⛴ Voyager — Gustavia ⇄ Marigot ↗</a>
-      <a href="https://www.greatbayexpress.com/faq" target="_blank" rel="noopener">⛴ Great Bay Express — Gustavia ⇄ Philipsburg ↗</a>
-      <a href="https://www.saintbarth.com/st-barts-boats-guide/ferry-ride-from-st-martin-to-st-barts/" target="_blank" rel="noopener">Guide ferry Saint-Martin ⇄ Saint-Barth (maj 24 déc. 2026) ↗</a>
-    </div>
-    <div class="gw-chips">
-      <button type="button" data-route="SBH-SXM">Saint-Martin Juliana (SXM) <small>· ~15 min</small></button>
-      <button type="button" data-route="SBH-SFG">Grand-Case (SFG) <small>· ~15 min</small></button>
-      <button type="button" data-route="SBH-PTP">Guadeloupe (PTP) <small>· ~1 h</small></button>
-      <button type="button" data-route="SBH-SJU">San Juan (SJU) <small>· ~1 h</small></button>
-      <button type="button" data-route="SBH-ANU">Antigua (ANU) <small>· ~40 min</small></button>
-      <button type="button" data-route="SBH-STT">Saint-Thomas (STT) <small>· ~1 h</small></button>
-    </div>
-  </section>
 
-  <section class="snapshot" id="snapshotBox" aria-label="Relevé réel de prix Paris Saint-Barth"></section>
 
-  <section class="compromise" aria-label="Réglage du compromis prix et durée">
-    <h2>Ton compromis</h2>
-    <p>Glisse selon ce qui compte le plus pour toi : le score et le classement « meilleur compromis » se recalculent aussitôt.</p>
-    <div class="slider-row">
-      <div class="lab">Prix<small>le moins cher d'abord</small></div>
-      <input type="range" id="weightRange" min="0" max="100" value="50" aria-label="Poids du prix contre la rapidité" />
-      <div class="lab" style="text-align:right">Rapidité<small>le plus rapide d'abord</small></div>
-    </div>
-    <div style="text-align:center;margin-top:6px"><span class="weight-read" id="weightRead"></span></div>
-  </section>
 
   <section id="resultsSection" aria-live="polite">
-    <div class="live-row">
-      <a class="btn-live" id="liveLink" href="#" target="_blank" rel="noopener">Voir les vrais prix en direct ↗</a>
-      <button type="button" class="btn-alert" id="alertBtn">🔔 M'avertir des meilleures opportunités</button>
-      <button type="button" class="btn-small" id="pinBtn">☆ Épingler ce trajet</button>
-      <span class="hint" id="liveHint"></span>
-    </div>
     <div class="results-head">
       <div>
         <h2 id="resultsTitle">Résultats</h2>
@@ -575,11 +532,21 @@
       </div>
       <div class="sortbar" role="group" aria-label="Trier les vols">
         <button type="button" data-sort="best" aria-pressed="true">Meilleur compromis</button>
-        <button type="button" data-sort="cheap" aria-pressed="false">Moins cher</button>
+        <button type="button" data-sort="stops" aria-pressed="false">Moins d'escales</button>
         <button type="button" data-sort="fast" aria-pressed="false">Plus rapide</button>
       </div>
     </div>
 
+    <details class="fold" style="margin-top:14px">
+      <summary>Affiner : escales, bagage, compromis durée / simplicité</summary>
+<h2>Ton compromis</h2>
+    <p>Glisse selon ce qui compte le plus pour toi : le score durée + escales et le classement « meilleur compromis » se recalculent aussitôt. Le prix, lui, se compare en direct sur Google Flights — Vol'YB n'invente aucun tarif.</p>
+    <div class="slider-row">
+      <div class="lab">Simplicité<small>le moins d'escales d'abord</small></div>
+      <input type="range" id="weightRange" min="0" max="100" value="50" aria-label="Poids de la simplicité contre la rapidité" />
+      <div class="lab" style="text-align:right">Rapidité<small>le plus rapide d'abord</small></div>
+    </div>
+    <div style="text-align:center;margin-top:6px"><span class="weight-read" id="weightRead"></span></div>
     <div class="filters" role="group" aria-label="Filtrer par escales">
       <span class="flab">Escales :</span>
       <button type="button" data-stops="9" aria-pressed="true">Toutes</button>
@@ -588,6 +555,7 @@
       <span class="flab" style="margin-left:8px">Bagage soute :</span>
       <button type="button" id="bagFilter" aria-pressed="false">Inclus seulement</button>
     </div>
+    </details>
 
     <section class="alert-builder" id="alertBuilder" aria-label="Créer une alerte sur ce trajet">
       <h3>🔔 M'avertir — <span id="alertBuilderRoute"></span></h3>
@@ -611,7 +579,6 @@
     </section>
     <div class="gateway-note" id="gatewayNote" role="note"></div>
     <div id="departCompareBox"></div>
-    <div class="summary3" id="summary3"></div>
     <div id="compareBox"></div>
     <div id="resultsBox"></div>
     <button type="button" class="toggle-all" id="toggleAll"></button>
@@ -619,6 +586,38 @@
     <div class="selection" id="selectionBox"></div>
   </section>
 
+
+
+
+  <details class="fold">
+    <summary>📅 Relevé réel Paris ⇄ Saint-Barth — avril 2027 dès 984 € (relevé le 27 déc. 2026)</summary>
+  <section class="snapshot" id="snapshotBox" aria-label="Relevé réel de prix Paris Saint-Barth"></section>
+  </details>
+
+  <details class="fold">
+    <summary>⛴ Bateau Gustavia ⇄ Saint-Martin et îles-porte depuis SBH</summary>
+  <section class="gateways" aria-label="Destinations directes depuis Saint-Barthélemy">
+    <h2>Le plan par défaut : bateau jusqu'à Saint-Martin, vol depuis SXM</h2>
+    <p>Partir en avion de SBH coûte cher : le petit avion vers Saint-Martin se paie au prix fort. <b>En bateau de Gustavia vers Marigot (côté français) ou Philipsburg (côté néerlandais), puis taxi jusqu'à l'aéroport Juliana (SXM)</b>, le vol long-courrier part souvent bien moins cher. La traversée dure <b>environ 45 à 60 minutes</b> selon la compagnie et le port (plusieurs traversées par jour, moins le dimanche — horaires et tarifs à confirmer chez la compagnie, ils changent selon la saison et la mer). À titre d'ordre de grandeur sourcé : un aller adulte Great Bay Express était affiché <b>75 $ (environ 70 €)</b> pour une traversée du 13 janvier 2027, relevé le 24 décembre 2026. Prévois large entre le bateau et le vol, et au retour le dernier bateau du soir peut imposer une nuit à Saint-Martin si le vol arrive tard.</p>
+    <p style="margin-top:8px">SBH reste disponible au cas où : la piste de Gustave III n'accueille que de petits avions, et <b>les seuls vols directs depuis Saint-Barth</b> vont vers les îles ci-dessous. Tout le reste — Paris, Miami, Montréal, <b>Saint-Domingue</b>… — passe forcément par l'une de ces îles-porte. Il n'existe par exemple <b>aucun vol direct Saint-Barth → Saint-Domingue</b>.</p>
+    <div class="ferry-links">
+      <a href="https://voy12.com/en/go-to-saint-barth/" target="_blank" rel="noopener">⛴ Voyager — Gustavia ⇄ Marigot ↗</a>
+      <a href="https://www.greatbayexpress.com/faq" target="_blank" rel="noopener">⛴ Great Bay Express — Gustavia ⇄ Philipsburg ↗</a>
+      <a href="https://www.saintbarth.com/st-barts-boats-guide/ferry-ride-from-st-martin-to-st-barts/" target="_blank" rel="noopener">Guide ferry Saint-Martin ⇄ Saint-Barth (maj 24 déc. 2026) ↗</a>
+    </div>
+    <div class="gw-chips">
+      <button type="button" data-route="SBH-SXM">Saint-Martin Juliana (SXM) <small>· ~15 min</small></button>
+      <button type="button" data-route="SBH-SFG">Grand-Case (SFG) <small>· ~15 min</small></button>
+      <button type="button" data-route="SBH-PTP">Guadeloupe (PTP) <small>· ~1 h</small></button>
+      <button type="button" data-route="SBH-SJU">San Juan (SJU) <small>· ~1 h</small></button>
+      <button type="button" data-route="SBH-ANU">Antigua (ANU) <small>· ~40 min</small></button>
+      <button type="button" data-route="SBH-STT">Saint-Thomas (STT) <small>· ~1 h</small></button>
+    </div>
+  </section>
+  </details>
+
+  <details class="fold">
+    <summary>⭐ Mes trajets favoris</summary>
   <section class="panel" aria-label="Trajets favoris">
     <h2>Mes trajets favoris</h2>
     <p class="intro">Épingle les trajets que tu refais souvent : un tap relance la recherche ici, l'autre ouvre les vrais prix en direct sur Google Flights, pré-remplis avec tes dates. Par défaut on part en bateau jusqu'à SXM ; SBH reste épinglable au cas où.</p>
@@ -632,10 +631,13 @@
     </div>
     <div id="favBox"></div>
   </section>
+  </details>
 
+  <details class="fold">
+    <summary>🔔 Mes alertes « M'avertir »</summary>
   <section class="panel" aria-label="Alertes prix préparées">
     <h2>Mes alertes « M'avertir »</h2>
-    <p class="intro">Le plus simple : cherche une destination avec tes dates, puis touche le bouton doré <b>« 🔔 M'avertir des meilleures opportunités »</b> dans les résultats. Tu peux aussi créer une alerte ici. <b>Cette page ne peut pas envoyer de notification toute seule</b> : copie le texte de l'alerte et envoie-le à Yanux dans le chat, il surveillera le trajet et te préviendra. Chaque alerte garde aussi son lien de vérification en direct.</p>
+    <p class="intro">Le plus simple : cherche une destination avec tes dates, puis touche le bouton doré <b>« 🔔 M'avertir »</b> en haut. Tu peux aussi créer une alerte ici. <b>Cette page ne peut pas envoyer de notification toute seule</b> : copie le texte de l'alerte et envoie-le à Yanux dans le chat, il surveillera le trajet et te préviendra. Chaque alerte garde aussi son lien de vérification en direct.</p>
     <form class="alert-form" id="alertForm">
       <label class="f">Départ
         <select id="alertFrom" aria-label="Départ de l'alerte"></select>
@@ -651,17 +653,35 @@
     <p class="form-error" id="alertError" role="alert"></p>
     <div id="alertBox"></div>
   </section>
+  </details>
+
+  <details class="fold">
+    <summary>📱 Installer Vol'YB sur ton téléphone</summary>
+  <section class="install" id="installBox" aria-label="Installer Vol'YB sur le téléphone">
+    <img src="data:image/png;base64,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" alt="Icône Vol'YB" width="56" height="56" onerror="this.style.display='none'" />
+    <div>
+      <h2>📱 Installer Vol'YB sur ton téléphone</h2>
+      <p>Vol'YB peut vivre sur ton écran d'accueil comme une vraie app, en plein écran, avec son icône. Ça se fait depuis la <b>version GitHub Pages ouverte dans Chrome</b> — depuis cet aperçu Muse, Chrome ne propose pas forcément l'installation.</p>
+      <ol>
+        <li>Ouvre la <b>version GitHub Pages de Vol'YB</b> dans <b>Chrome</b> sur ton téléphone.</li>
+        <li>Touche le menu <b>⋮</b> en haut à droite.</li>
+        <li>Choisis <b>« Installer l'application »</b> — ou, si Chrome ne le propose pas, <b>« Ajouter à l'écran d'accueil »</b>.</li>
+      </ol>
+      <button type="button" class="btn-install" id="installBtn">Installer Vol'YB</button>
+      <p class="install-msg" id="installMsg" role="status"></p>
+    </div>
+  </section>
+  </details>
 
   <footer>
-    <b>Vol'YB — ce qui est réel, ce qui est exemple.</b> Le relevé Paris ⇄ Saint-Barth ci-dessus vient de prix réellement observés, avec sa date et sa source ; la durée de traversée en bateau (45 à 60 min) et l'ordre de grandeur du billet ferry sont sourcés dans l'encadré bateau. Les cartes de vols, leurs prix, la promo et les totaux de comparaison SXM/SBH restent des exemples pour tester le classement prix + durée : ils ne sont pas réservables. Les alertes « M'avertir » ne partent pas toutes seules : c'est Yanux, prévenu dans le chat avec le texte copié, qui surveille et te notifie.
-    Pour les prix du moment sur ton trajet exact, le bouton vert ouvre la recherche en direct pré-remplie — comme chaque mois du calendrier, chaque favori et chaque alerte préparée. L'étape suivante, si tu veux tout dans Vol'YB, alertes automatiques comprises : brancher une source de vols avec clé (type Duffel ou Amadeus) — Vol'YB est déjà préparée pour recevoir ses résultats et les classer pareil.
+    <b>Vol'YB — aucun prix inventé.</b> Les cartes classent des itinéraires types par durée et escales, sans tarif : un prix d'exemple trop bas est introuvable à la réservation. Les seuls prix affichés sont réels et datés (relevé Paris ⇄ Saint-Barth, billet ferry). Aucune promo n'est affichée tant qu'elle n'est pas vérifiée et sourcée. « M'avertir » passe par Yanux dans le chat, avec le texte copié.
   </footer>
 </div>
 
 <script>
 "use strict";
 
-/* ---------------- Données d'exemple ---------------- */
+/* ---------------- Itinéraires types (sans prix inventé) ---------------- */
 var AIRPORTS = [
   {code:"SBH", city:"Saint-Barthélemy", name:"Gustave III", tz:-4, lat:17.90, lon:-62.84},
   {code:"SXM", city:"Saint-Martin", name:"Princess Juliana", tz:-4, lat:18.04, lon:-63.11},
@@ -729,10 +749,11 @@ var REAL_SNAPSHOT = {
 
 /* ---------------- Préparation source en direct ----------------
    Le jour où une source avec clé est branchée (Duffel, Amadeus…), ses offres
-   passent par normalizeOffers() puis remplacent les vols d'exemple dans
-   state.flights : score, tris, filtres et promo fonctionnent déjà dessus.
+   passent par normalizeOffers() puis remplacent les itinéraires types dans
+   state.flights : score, tris et filtres fonctionnent déjà dessus.
    Format attendu par offre : {airline, depMin, dur, stops:[codes], price,
-   bag, promo} — price = aller simple éco par personne, en euros. */
+   bag} — price = prix RÉEL de la source, aller simple éco par personne, en
+   euros ; il ne s'affichera que lorsqu'une vraie source est branchée. */
 var DATA_SOURCE = { live:false, name:null };
 function normalizeOffers(rawOffers){
   return (rawOffers||[]).filter(function(o){
@@ -742,7 +763,7 @@ function normalizeOffers(rawOffers){
       id:"live-"+i, airline:String(o.airline||"Compagnie"),
       depMin:+o.depMin||0, dur:+o.dur,
       stops:Array.isArray(o.stops)?o.stops.slice():[],
-      price:+o.price, bag:!!o.bag, promo:+o.promo||0
+      price:+o.price, bag:!!o.bag
     };
   });
 }
@@ -752,7 +773,14 @@ function googleFlightsUrl(p){
   var q = "Flights from "+p.from+" to "+p.to;
   if(p.dateOut) q += " on "+p.dateOut;
   if(state.roundTrip && p.dateBack) q += " returning "+p.dateBack;
+  var pp = currentParamsSafe();
+  if(pp.pax>1) q += " for "+pp.pax+" passengers";
+  if(pp.cls==="business") q += " business class";
+  if(pp.cls==="premium") q += " premium economy";
   return "https://www.google.com/travel/flights?q="+encodeURIComponent(q)+"&hl=fr&curr=EUR";
+}
+function currentParamsSafe(){
+  try{ return currentParams(); }catch(e){ return {pax:1,cls:"eco"}; }
 }
 /* Vrais prix d'un mois entier du relevé, Paris ⇄ Saint-Barth */
 function googleFlightsMonthUrl(month){
@@ -760,89 +788,91 @@ function googleFlightsMonthUrl(month){
   return "https://www.google.com/travel/flights?q="+encodeURIComponent(q)+"&hl=fr&curr=EUR";
 }
 
-/* Vols d'exemple détaillés pour les trajets fréquents depuis Saint-Barth.
-   dep = heure locale "HH:MM", dur = minutes totales, stops = codes d'escale, price = € aller simple éco. */
+/* Itinéraires types détaillés pour les trajets fréquents depuis Saint-Barth.
+   dep = heure locale "HH:MM", dur = minutes totales, stops = codes d'escale.
+   AUCUN prix ici : les tarifs d'exemple donnaient des aller-retours introuvables
+   (ex. 190 €). Les vrais prix viennent de Google Flights / du relevé daté. */
 var CURATED = {
   "SBH-CDG":[
-    {airline:"Winair + Air France", dep:"13:10", dur:635, stops:["SXM"], price:918, bag:true},
-    {airline:"Air France", dep:"09:15", dur:665, stops:["SXM"], price:842, bag:true},
-    {airline:"St Barth Commuter + Corsair", dep:"11:20", dur:710, stops:["PTP"], price:735, bag:true},
-    {airline:"St Barth Commuter + Air Caraïbes", dep:"08:40", dur:750, stops:["PTP"], price:689, bag:true, promo:25},
-    {airline:"KLM", dep:"10:05", dur:860, stops:["SXM","AMS"], price:612, bag:false},
-    {airline:"American + British Airways", dep:"09:50", dur:970, stops:["SXM","MIA"], price:598, bag:false},
-    {airline:"Air France", dep:"07:30", dur:945, stops:["SXM"], price:574, bag:true},
-    {airline:"St Barth Commuter + Air Caraïbes", dep:"16:45", dur:815, stops:["PTP"], price:645, bag:false},
-    {airline:"Air Canada via Toronto", dep:"09:35", dur:920, stops:["SXM","YYZ"], price:589, bag:true},
-    {airline:"Tradewind + British Airways via Antigua et Londres", dep:"08:05", dur:930, stops:["ANU","LHR"], price:628, bag:true}
+    {airline:"Winair + Air France", dep:"13:10", dur:635, stops:["SXM"], bag:true},
+    {airline:"Air France", dep:"09:15", dur:665, stops:["SXM"], bag:true},
+    {airline:"St Barth Commuter + Corsair", dep:"11:20", dur:710, stops:["PTP"], bag:true},
+    {airline:"St Barth Commuter + Air Caraïbes", dep:"08:40", dur:750, stops:["PTP"], bag:true},
+    {airline:"KLM", dep:"10:05", dur:860, stops:["SXM","AMS"], bag:false},
+    {airline:"American + British Airways", dep:"09:50", dur:970, stops:["SXM","MIA"], bag:false},
+    {airline:"Air France", dep:"07:30", dur:945, stops:["SXM"], bag:true},
+    {airline:"St Barth Commuter + Air Caraïbes", dep:"16:45", dur:815, stops:["PTP"], bag:false},
+    {airline:"Air Canada via Toronto", dep:"09:35", dur:920, stops:["SXM","YYZ"], bag:true},
+    {airline:"Tradewind + British Airways via Antigua et Londres", dep:"08:05", dur:930, stops:["ANU","LHR"], bag:true}
   ],
   "SBH-MIA":[
-    {airline:"Winair + American", dep:"11:30", dur:235, stops:["SXM"], price:486, bag:true},
-    {airline:"American", dep:"09:00", dur:275, stops:["SXM"], price:412, bag:true, promo:20},
-    {airline:"Tradewind + JetBlue", dep:"08:15", dur:380, stops:["SJU"], price:338, bag:false},
-    {airline:"Delta", dep:"10:40", dur:435, stops:["SXM","ATL"], price:365, bag:true},
-    {airline:"American", dep:"06:50", dur:485, stops:["SXM"], price:289, bag:false},
-    {airline:"Tradewind + Frontier", dep:"14:20", dur:410, stops:["SJU"], price:312, bag:false},
-    {airline:"Copa via Panama", dep:"07:20", dur:640, stops:["SXM","PTY"], price:274, bag:true}
+    {airline:"Winair + American", dep:"11:30", dur:235, stops:["SXM"], bag:true},
+    {airline:"American", dep:"09:00", dur:275, stops:["SXM"], bag:true},
+    {airline:"Tradewind + JetBlue", dep:"08:15", dur:380, stops:["SJU"], bag:false},
+    {airline:"Delta", dep:"10:40", dur:435, stops:["SXM","ATL"], bag:true},
+    {airline:"American", dep:"06:50", dur:485, stops:["SXM"], bag:false},
+    {airline:"Tradewind + Frontier", dep:"14:20", dur:410, stops:["SJU"], bag:false},
+    {airline:"Copa via Panama", dep:"07:20", dur:640, stops:["SXM","PTY"], bag:true}
   ],
   "SBH-YUL":[
-    {airline:"Air Canada", dep:"10:15", dur:475, stops:["SXM"], price:798, bag:true},
-    {airline:"American", dep:"09:00", dur:520, stops:["SXM","MIA"], price:688, bag:true},
-    {airline:"Air Canada", dep:"09:20", dur:550, stops:["SXM","YYZ"], price:724, bag:true},
-    {airline:"St Barth Commuter + Air Transat", dep:"08:30", dur:605, stops:["PTP"], price:612, bag:true, promo:24},
-    {airline:"WestJet", dep:"11:00", dur:680, stops:["SXM","YYZ"], price:559, bag:false},
-    {airline:"Air France", dep:"09:15", dur:990, stops:["SXM","CDG"], price:845, bag:true},
-    {airline:"Copa via Panama", dep:"07:20", dur:780, stops:["SXM","PTY"], price:498, bag:true}
+    {airline:"Air Canada", dep:"10:15", dur:475, stops:["SXM"], bag:true},
+    {airline:"American", dep:"09:00", dur:520, stops:["SXM","MIA"], bag:true},
+    {airline:"Air Canada", dep:"09:20", dur:550, stops:["SXM","YYZ"], bag:true},
+    {airline:"St Barth Commuter + Air Transat", dep:"08:30", dur:605, stops:["PTP"], bag:true},
+    {airline:"WestJet", dep:"11:00", dur:680, stops:["SXM","YYZ"], bag:false},
+    {airline:"Air France", dep:"09:15", dur:990, stops:["SXM","CDG"], bag:true},
+    {airline:"Copa via Panama", dep:"07:20", dur:780, stops:["SXM","PTY"], bag:true}
   ],
   "SBH-JFK":[
-    {airline:"American", dep:"11:45", dur:340, stops:["SXM"], price:565, bag:true},
-    {airline:"JetBlue", dep:"10:00", dur:365, stops:["SXM"], price:498, bag:true, promo:18},
-    {airline:"American", dep:"09:00", dur:450, stops:["SXM","MIA"], price:432, bag:false},
-    {airline:"Delta", dep:"08:20", dur:525, stops:["SXM","ATL"], price:389, bag:true},
-    {airline:"Tradewind + JetBlue", dep:"07:10", dur:560, stops:["SJU"], price:371, bag:false},
-    {airline:"Air Canada via Toronto", dep:"09:35", dur:610, stops:["SXM","YYZ"], price:344, bag:true},
-    {airline:"Copa via Panama", dep:"07:20", dur:700, stops:["SXM","PTY"], price:329, bag:true}
+    {airline:"American", dep:"11:45", dur:340, stops:["SXM"], bag:true},
+    {airline:"JetBlue", dep:"10:00", dur:365, stops:["SXM"], bag:true},
+    {airline:"American", dep:"09:00", dur:450, stops:["SXM","MIA"], bag:false},
+    {airline:"Delta", dep:"08:20", dur:525, stops:["SXM","ATL"], bag:true},
+    {airline:"Tradewind + JetBlue", dep:"07:10", dur:560, stops:["SJU"], bag:false},
+    {airline:"Air Canada via Toronto", dep:"09:35", dur:610, stops:["SXM","YYZ"], bag:true},
+    {airline:"Copa via Panama", dep:"07:20", dur:700, stops:["SXM","PTY"], bag:true}
   ],
   "SBH-PTP":[
-    {airline:"St Barth Commuter", dep:"08:00", dur:60, stops:[], price:129, bag:true},
-    {airline:"St Barth Executive", dep:"10:30", dur:55, stops:[], price:189, bag:true},
-    {airline:"St Barth Commuter", dep:"16:45", dur:60, stops:[], price:148, bag:true}
+    {airline:"St Barth Commuter", dep:"08:00", dur:60, stops:[], bag:true},
+    {airline:"St Barth Executive", dep:"10:30", dur:55, stops:[], bag:true},
+    {airline:"St Barth Commuter", dep:"16:45", dur:60, stops:[], bag:true}
   ],
   "SBH-SFG":[
-    {airline:"St Barth Commuter", dep:"08:30", dur:15, stops:[], price:84, bag:true},
-    {airline:"St Barth Commuter", dep:"12:15", dur:15, stops:[], price:79, bag:true},
-    {airline:"St Barth Commuter", dep:"16:30", dur:15, stops:[], price:92, bag:true}
+    {airline:"St Barth Commuter", dep:"08:30", dur:15, stops:[], bag:true},
+    {airline:"St Barth Commuter", dep:"12:15", dur:15, stops:[], bag:true},
+    {airline:"St Barth Commuter", dep:"16:30", dur:15, stops:[], bag:true}
   ],
   "SBH-SJU":[
-    {airline:"Tradewind", dep:"08:20", dur:60, stops:[], price:398, bag:true},
-    {airline:"Tradewind", dep:"11:45", dur:60, stops:[], price:342, bag:true, promo:15},
-    {airline:"Tradewind", dep:"15:30", dur:65, stops:[], price:365, bag:true}
+    {airline:"Tradewind", dep:"08:20", dur:60, stops:[], bag:true},
+    {airline:"Tradewind", dep:"11:45", dur:60, stops:[], bag:true},
+    {airline:"Tradewind", dep:"15:30", dur:65, stops:[], bag:true}
   ],
   "SBH-ANU":[
-    {airline:"Tradewind", dep:"10:10", dur:40, stops:[], price:286, bag:true},
-    {airline:"Tradewind", dep:"14:35", dur:40, stops:[], price:264, bag:true}
+    {airline:"Tradewind", dep:"10:10", dur:40, stops:[], bag:true},
+    {airline:"Tradewind", dep:"14:35", dur:40, stops:[], bag:true}
   ],
   "SBH-STT":[
-    {airline:"Cape Air", dep:"09:45", dur:65, stops:[], price:318, bag:true},
-    {airline:"Cape Air", dep:"15:10", dur:65, stops:[], price:294, bag:true}
+    {airline:"Cape Air", dep:"09:45", dur:65, stops:[], bag:true},
+    {airline:"Cape Air", dep:"15:10", dur:65, stops:[], bag:true}
   ],
   /* Saint-Domingue : aucun direct depuis SBH, on passe par Saint-Martin ou San Juan */
   "SBH-SDQ":[
-    {airline:"Winair + Arajet", dep:"09:00", dur:200, stops:["SXM"], price:342, bag:false, promo:18},
-    {airline:"Tradewind + JetBlue", dep:"08:20", dur:275, stops:["SJU"], price:389, bag:true},
-    {airline:"Winair + Arajet", dep:"13:10", dur:325, stops:["SXM"], price:286, bag:false},
-    {airline:"Tradewind + Frontier", dep:"10:40", dur:365, stops:["SJU"], price:298, bag:false},
-    {airline:"Winair + American via Miami", dep:"11:30", dur:485, stops:["SXM","MIA"], price:415, bag:true},
-    {airline:"Winair + Copa via Panama", dep:"07:30", dur:565, stops:["SXM","PTY"], price:264, bag:true}
+    {airline:"Winair + Arajet", dep:"09:00", dur:200, stops:["SXM"], bag:false},
+    {airline:"Tradewind + JetBlue", dep:"08:20", dur:275, stops:["SJU"], bag:true},
+    {airline:"Winair + Arajet", dep:"13:10", dur:325, stops:["SXM"], bag:false},
+    {airline:"Tradewind + Frontier", dep:"10:40", dur:365, stops:["SJU"], bag:false},
+    {airline:"Winair + American via Miami", dep:"11:30", dur:485, stops:["SXM","MIA"], bag:true},
+    {airline:"Winair + Copa via Panama", dep:"07:30", dur:565, stops:["SXM","PTY"], bag:true}
   ],
   "SBH-SXM":[
-    {airline:"Winair", dep:"08:10", dur:15, stops:[], price:96, bag:true},
-    {airline:"St Barth Commuter", dep:"10:40", dur:15, stops:[], price:88, bag:true},
-    {airline:"Winair", dep:"15:30", dur:15, stops:[], price:104, bag:true}
+    {airline:"Winair", dep:"08:10", dur:15, stops:[], bag:true},
+    {airline:"St Barth Commuter", dep:"10:40", dur:15, stops:[], bag:true},
+    {airline:"Winair", dep:"15:30", dur:15, stops:[], bag:true}
   ],
   "SBH-FDF":[
-    {airline:"St Barth Commuter + Air Caraïbes", dep:"09:05", dur:150, stops:["PTP"], price:176, bag:true},
-    {airline:"St Barth Commuter + Air Caraïbes", dep:"13:40", dur:195, stops:["PTP"], price:154, bag:true},
-    {airline:"St Barth Commuter + Air Caraïbes via Grand-Case", dep:"07:50", dur:240, stops:["SFG","PTP"], price:139, bag:false}
+    {airline:"St Barth Commuter + Air Caraïbes", dep:"09:05", dur:150, stops:["PTP"], bag:true},
+    {airline:"St Barth Commuter + Air Caraïbes", dep:"13:40", dur:195, stops:["PTP"], bag:true},
+    {airline:"St Barth Commuter + Air Caraïbes via Grand-Case", dep:"07:50", dur:240, stops:["SFG","PTP"], bag:false}
   ]
 };
 
@@ -852,7 +882,6 @@ var state = {
   weightFast:50, flights:[], selectedId:null, showAll:false,
   favorites:[], alerts:[], monthSort:"chrono", departMode:"boat"
 };
-var CLASS_MULT = {eco:1, premium:1.65, business:2.9};
 var CLASS_LABEL = {eco:"Économique", premium:"Premium éco", business:"Business"};
 
 /* ---------------- Utilitaires ---------------- */
@@ -907,12 +936,11 @@ function copyText(txt, msgEl){
    (traversée + taxi jusqu'à Juliana + marge d'enregistrement), pas un horaire. */
 var FERRY = { crossingLabel:"45 à 60 min", oneWayEUR:70, doorToAirportMin:150 };
 
-/* ---------------- Génération des vols d'exemple ---------------- */
+/* ---------------- Itinéraires types (durée/escales, sans prix) ---------------- */
 function generateFlights(from, to, dateStr){
   var key = from+"-"+to, revKey = to+"-"+from;
   var base = CURATED[key] || CURATED[revKey];
   var rand = rng(hashStr(key+"|"+dateStr));
-  var dateFactor = 0.92 + rand()*0.22; /* les prix d'exemple varient selon la date */
   var flights = [];
 
   if(base){
@@ -923,16 +951,19 @@ function generateFlights(from, to, dateStr){
         id:key+"-"+i, airline:f.airline,
         depMin: reversed ? (parseClock(f.dep)+95)%1440 : parseClock(f.dep),
         dur: f.dur + (reversed?15:0), stops:stops,
-        price: f.price * dateFactor * (reversed?0.97:1), bag:f.bag, promo:f.promo||0
+        bag:f.bag
       });
     });
   } else {
-    /* Trajet sans exemple détaillé : génération plausible d'après la distance.
+    /* Trajet sans itinéraire détaillé : génération plausible d'après la distance.
        Règle Saint-Barth : si SBH est au départ ou à l'arrivée et que l'autre bout
        n'est pas une île-porte, le premier (ou dernier) tronçon va FORCÉMENT vers
        une île-porte (SXM, PTP, SJU, ANU, STT) en petit avion — jamais de direct
        inventé, par exemple vers Saint-Domingue, Miami ou Paris. */
-    var airlines = ["Air France","American","Delta","KLM","Air Caraïbes","JetBlue","Air Canada","Iberia"];
+    /* Compagnies plausibles selon la région d'arrivée (itinéraires types) */
+    var airlines = ({CDG:1,ORY:1,AMS:1,LHR:1,MAD:1,LIS:1})[to]
+      ? ["Air France","KLM","Air Caraïbes","Air France","KLM"]
+      : ["American","Delta","JetBlue","Air Canada","American"];
     var sbhTrip = (from==="SBH" || to==="SBH");
     var otherEnd = (from==="SBH") ? to : from;
     var europe = {CDG:1,ORY:1,AMS:1,LHR:1,MAD:1,LIS:1};
@@ -978,42 +1009,35 @@ function generateFlights(from, to, dateStr){
         }
         airline = airlines[Math.floor(rand()*airlines.length)];
       }
-      /* Durée et prix d'après le trajet réel, escales comprises */
+      /* Durée d'après le trajet réel, escales comprises (aucun prix inventé) */
       var path = [from].concat(stops).concat([to]);
       var pathKm = 0;
       for(var k=0;k<path.length-1;k++) pathKm += distKm(AP[path[k]], AP[path[k+1]]);
       var flyMin = Math.round(pathKm/740*60) + 30*(stops.length+1);
       var layover = stops.length*(55+Math.floor(rand()*150));
       var dur = flyMin + layover + Math.floor(rand()*40);
-      var price = (55 + pathKm*0.085) * (1.25 - Math.min(dur/(flyMin*2.2),0.55)) * (0.85+rand()*0.45) * dateFactor;
       flights.push({
         id:key+"-g"+i,
         airline: airline,
         /* Gustave III ne fonctionne que de jour : départs SBH entre 7 h et 17 h */
         depMin: from==="SBH" ? 420 + Math.floor(rand()*600) : 360 + Math.floor(rand()*780),
-        dur: dur, stops: stops, price: price, bag: rand()<0.6
+        dur: dur, stops: stops, bag: rand()<0.6
       });
     }
-  }
-  if(!flights.some(function(f){return f.promo;})){
-    var bestVal = flights.slice().sort(function(a,b){return a.price*a.dur-b.price*b.dur;})[0];
-    if(bestVal) bestVal.promo = 18 + Math.floor(rand()*15);
   }
   return flights;
 }
 
-/* ---------------- Score prix + durée ---------------- */
+/* ---------------- Score durée + escales (aucun prix inventé) ---------------- */
 function scoreFlights(flights){
   if(!flights.length) return;
-  var prices = flights.map(function(f){return f.price;});
   var durs = flights.map(function(f){return f.dur;});
-  var pMin=Math.min.apply(null,prices), pMax=Math.max.apply(null,prices);
   var dMin=Math.min.apply(null,durs), dMax=Math.max.apply(null,durs);
-  var wFast = state.weightFast/100, wPrice = 1-wFast;
+  var wFast = state.weightFast/100, wSimple = 1-wFast;
   flights.forEach(function(f){
-    var pn = pMax>pMin ? (f.price-pMin)/(pMax-pMin) : 0;
     var dn = dMax>dMin ? (f.dur-dMin)/(dMax-dMin) : 0;
-    f.cost = wPrice*pn + wFast*dn;
+    var sn = Math.min(f.stops.length,2)/2;
+    f.cost = wFast*dn + wSimple*sn;
     f.score = Math.round((10*(1-f.cost))*10)/10;
   });
 }
@@ -1025,11 +1049,6 @@ function currentParams(){
     pax:+$("paxSel").value, cls:$("classSel").value
   };
 }
-function displayPrice(f, p){
-  var tripFactor = state.roundTrip ? 1.86 : 1;
-  return f.price * CLASS_MULT[p.cls] * tripFactor;
-}
-
 /* ---------------- Rendu ---------------- */
 function arrivalInfo(f, p){
   var depUTC = f.depMin - AP[p.from].tz*60;
@@ -1059,37 +1078,36 @@ function render(){
     return f.stops.length<=state.maxStops && (!state.bagOnly || f.bag);
   });
 
-  var cheapest=null, fastest=null, best=null;
+  var simplest=null, fastest=null, best=null;
   state.flights.forEach(function(f){
-    if(!cheapest || f.price<cheapest.price) cheapest=f;
+    if(!simplest || f.stops.length<simplest.stops.length ||
+       (f.stops.length===simplest.stops.length && f.dur<simplest.dur)) simplest=f;
     if(!fastest || f.dur<fastest.dur) fastest=f;
     if(!best || f.cost<best.cost) best=f;
   });
 
   var sorted = visible.slice().sort(function(a,b){
-    if(state.sort==="cheap") return a.price-b.price;
+    if(state.sort==="stops") return (a.stops.length-b.stops.length) || (a.dur-b.dur);
     if(state.sort==="fast") return a.dur-b.dur;
     return a.cost-b.cost;
   });
 
-  /* On ne garde que les plus avantageux : top 5 au score + le moins cher + le plus rapide */
+  /* On ne garde que les plus avantageux : top 3 au score + le plus simple + le plus rapide */
   var advIds = {};
-  visible.slice().sort(function(a,b){return a.cost-b.cost;}).slice(0,5)
+  visible.slice().sort(function(a,b){return a.cost-b.cost;}).slice(0,3)
     .forEach(function(f){ advIds[f.id]=true; });
   visible.forEach(function(f){
-    var isCheap = visible.every(function(x){return f.price<=x.price;});
+    var isCheap = visible.every(function(x){return f.stops.length<=x.stops.length;});
     var isFast = visible.every(function(x){return f.dur<=x.dur;});
     if(isCheap || isFast) advIds[f.id]=true;
   });
   var display = state.showAll ? sorted : sorted.filter(function(f){return advIds[f.id];});
 
-  renderPromo(p);
-
   /* Bouton vrais prix : toujours pré-rempli avec la recherche en cours */
   $("liveLink").href = googleFlightsUrl(p);
   $("liveHint").textContent = "Ouvre Google Flights sur "+AP[p.from].city+" → "+AP[p.to].city+
     (p.dateOut ? " le "+new Date(p.dateOut+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) : "")+
-    " : prix et durées réels du moment, réservables. Les cartes ci-dessous restent des exemples de classement.";
+    " : prix réels du moment, réservables. Les cartes ci-dessous classent des itinéraires types par durée et escales, sans aucun prix inventé.";
 
   /* Rappel de la contrainte Saint-Barth sur ce trajet précis */
   var gwNote = $("gatewayNote");
@@ -1111,7 +1129,7 @@ function render(){
     gwNote.className = "gateway-note show";
     gwNote.innerHTML = "<b>⛴ + ✈ Départ bateau + SXM (par défaut, moins cher).</b> Bateau Gustavia → Marigot ou Philipsburg ("+
       FERRY.crossingLabel+"), taxi jusqu'à Juliana (SXM), puis ce vol. Prévois large entre bateau et vol ; "+
-      "au retour, vérifie l'heure du dernier bateau. Horaires et tarifs ferry : liens dans l'encadré bateau ci-dessus.";
+      "au retour, vérifie l'heure du dernier bateau. Horaires et tarifs ferry : liens dans l'encadré bateau ci-dessous.";
   } else if(p.to==="SXM" && p.from!=="SBH"){
     gwNote.className = "gateway-note show";
     gwNote.innerHTML = "<b>✈ + ⛴ Retour par SXM puis bateau.</b> Après l'atterrissage à Juliana, taxi vers Marigot ou Philipsburg puis bateau pour Gustavia ("+
@@ -1120,33 +1138,16 @@ function render(){
     gwNote.className = "gateway-note";
     gwNote.innerHTML = "";
   }
-  $("summary3").style.display = sorted.length ? "" : "none";
 
   /* En-tête */
   var dateTxt = p.dateOut ? new Date(p.dateOut+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}) : "";
   $("resultsTitle").textContent = AP[p.from].city+" → "+AP[p.to].city;
   $("resultsSub").textContent =
     (state.showAll
-      ? visible.length+" vols d'exemple analysés · "
-      : display.length+" vols les plus avantageux sur "+visible.length+" analysés, y compris via d'autres pays · ")+dateTxt+
+      ? visible.length+" itinéraires types analysés · "
+      : display.length+" itinéraires les plus avantageux sur "+visible.length+" analysés, y compris via d'autres pays · aucun prix inventé · ")+dateTxt+
     (state.roundTrip && p.dateBack ? " → retour le "+new Date(p.dateBack+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) : "")+
     " · "+p.pax+" voyageur"+(p.pax>1?"s":"")+" · "+CLASS_LABEL[p.cls];
-
-  /* Résumé 3 chiffres */
-  function sumBtn(kind,label,f,value,detail){
-    return '<button type="button" data-sum="'+kind+'"><div class="k">'+label+'</div>'+
-      '<div class="v">'+value+'</div><div class="d">'+detail+'</div></button>';
-  }
-  $("summary3").innerHTML =
-    sumBtn("cheap","Moins cher",cheapest,fmtEUR(displayPrice(cheapest,p)*p.pax),
-      fmtDur(cheapest.dur)+" · "+stopsLabel(cheapest))+
-    sumBtn("fast","Plus rapide",fastest,fmtDur(fastest.dur),
-      fmtEUR(displayPrice(fastest,p)*p.pax)+" · "+stopsLabel(fastest))+
-    sumBtn("best","Meilleur compromis",best,best.score.toFixed(1).replace(".",",")+" / 10",
-      fmtEUR(displayPrice(best,p)*p.pax)+" · "+fmtDur(best.dur));
-  Array.prototype.forEach.call($("summary3").querySelectorAll("button"),function(b){
-    b.addEventListener("click",function(){ setSort(b.getAttribute("data-sum")); });
-  });
 
   /* Bouton épingler : reflète si le trajet affiché est déjà favori */
   var pinned = state.favorites.some(function(fv){ return fv.from===p.from && fv.to===p.to; });
@@ -1175,18 +1176,16 @@ function render(){
         render();
       });
     } else {
-      box.innerHTML = '<div class="empty"><b>Aucun vol d\'exemple ne passe ces filtres.</b><br>'+
+      box.innerHTML = '<div class="empty"><b>Aucun itinéraire ne passe ces filtres.</b><br>'+
         'Essaie d\'autoriser les escales ou de retirer le filtre bagage.</div>';
     }
     return;
   }
   box.innerHTML = '<div class="cards">'+display.map(function(f){
     var arr = arrivalInfo(f,p);
-    var perPerson = displayPrice(f,p);
     var tags = "";
-    if(f.promo) tags += '<span class="tag promo-tag">Promo −'+f.promo+' %</span>';
     if(f===best) tags += '<span class="tag best">★ Meilleur compromis</span>';
-    if(f===cheapest) tags += '<span class="tag cheap">Moins cher</span>';
+    if(f===simplest) tags += '<span class="tag cheap">Moins d\'escales</span>';
     if(f===fastest) tags += '<span class="tag fast">Plus rapide</span>';
     var dots = f.stops.map(function(_,i){
       var pct = (i+1)/(f.stops.length+1)*100;
@@ -1211,9 +1210,8 @@ function render(){
         '</div>'+
         '<div class="pricebox">'+
           '<span class="score">Score '+f.score.toFixed(1).replace(".",",")+' / 10</span>'+
-          '<div><div class="price">'+fmtEUR(perPerson*p.pax)+'</div>'+
-          '<div class="price-sub">'+(p.pax>1?fmtEUR(perPerson)+" par personne · ":"")+
-            (state.roundTrip?"aller-retour":"aller simple")+'</div></div>'+
+          '<a class="btn-live btn-live-card" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Prix réel en direct ↗</a>'+
+          '<div class="price-sub">Itinéraire type, horaire indicatif.<br>Aucun prix inventé : le tarif réservable est sur Google Flights.</div>'+
         '</div>'+
       '</div>'+
       '<div class="card-actions">'+
@@ -1241,18 +1239,18 @@ function render(){
   Array.prototype.forEach.call(box.querySelectorAll("[data-alert-flight]"),function(b){
     b.addEventListener("click",function(){
       var f = state.flights.filter(function(x){return x.id===b.getAttribute("data-alert-flight");})[0];
-      openAlertBuilder(f ? Math.round(displayPrice(f,currentParams())*currentParams().pax) : null);
+      openAlertBuilder(null);
     });
   });
 
   var hidden = visible.length - display.length;
   var toggle = $("toggleAll");
-  if(state.showAll && visible.length>5){
+  if(state.showAll && visible.length>3){
     toggle.style.display = "";
     toggle.textContent = "Ne garder que les vols les plus avantageux";
   } else if(hidden>0){
     toggle.style.display = "";
-    toggle.textContent = "Voir aussi les "+hidden+" autres vols analysés";
+    toggle.textContent = "Voir aussi les "+hidden+" autres itinéraires analysés";
   } else {
     toggle.style.display = "none";
   }
@@ -1262,32 +1260,30 @@ function renderCompare(visible, p){
   var box = $("compareBox");
   var top = visible.slice().sort(function(a,b){return a.cost-b.cost;}).slice(0,3);
   if(top.length<2){ box.innerHTML=""; return; }
-  var minPrice = Math.min.apply(null, top.map(function(f){return displayPrice(f,p);}));
   var minDur = Math.min.apply(null, top.map(function(f){return f.dur;}));
   var labels = ["N° 1 — meilleur compromis","N° 2","N° 3"];
   box.innerHTML =
-    '<section class="compare" aria-label="Comparaison des meilleurs compromis">'+
-      '<h3>Les '+top.length+' meilleurs compromis, côte à côte</h3>'+
-      '<p class="csub">Selon ton curseur prix '+ (100-state.weightFast) +' % · rapidité '+state.weightFast+
-        ' %. Prix et horaires d\'exemple ; le bouton vert ci-dessus donne les vrais prix.</p>'+
+    '<details class="compare fold" aria-label="Comparaison des meilleurs compromis">'+
+      '<summary>Comparer les '+top.length+' meilleurs compromis</summary>'+
+      '<p class="csub">Selon ton curseur simplicité '+ (100-state.weightFast) +' % · rapidité '+state.weightFast+
+        ' %. Horaires indicatifs, aucun prix inventé : le bouton vert donne les vrais prix.</p>'+
       '<div class="compare-grid">'+top.map(function(f,i){
         var arr = arrivalInfo(f,p);
-        var price = displayPrice(f,p)*p.pax;
         var via = viaCountries(f,p);
         return '<div class="compare-col'+(i===0?" winner":"")+'">'+
           '<div class="rk">'+labels[i]+'</div>'+
           '<div class="al">'+esc(f.airline)+'</div>'+
           '<dl>'+
             '<div><dt>Score</dt><dd>'+f.score.toFixed(1).replace(".",",")+' / 10</dd></div>'+
-            '<div><dt>Prix</dt><dd'+(displayPrice(f,p)===minPrice?' class="win"':"")+'>'+fmtEUR(price)+'</dd></div>'+
+            '<div><dt>Prix réel</dt><dd><a href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">en direct ↗</a></dd></div>'+
             '<div><dt>Durée</dt><dd'+(f.dur===minDur?' class="win"':"")+'>'+fmtDur(f.dur)+'</dd></div>'+
             '<div><dt>Horaires</dt><dd>'+fmtClock(f.depMin)+' → '+arr.clock+(arr.dayOffset>0?" +"+arr.dayOffset+" j":"")+'</dd></div>'+
             '<div><dt>Escales</dt><dd>'+(f.stops.length?f.stops.map(function(c){return AP[c].city;}).join(", "):"Direct")+'</dd></div>'+
             (via.length?'<div><dt>Via</dt><dd>'+esc(via.join(", "))+'</dd></div>':"")+
             '<div><dt>Bagage soute</dt><dd>'+(f.bag?"Inclus":"Non inclus")+'</dd></div>'+
-            (f.promo?'<div><dt>Promo</dt><dd>−'+f.promo+' % (exemple)</dd></div>':"")+
+
           '</dl></div>';
-      }).join("")+'</div></section>';
+      }).join("")+'</div></details>';
 }
 
 /* ---------------- Comparaison bateau+SXM contre SBH ---------------- */
@@ -1295,7 +1291,8 @@ function bestOf(flights, p){
   scoreFlights(flights);
   var cheap=null, fast=null, best=null;
   flights.forEach(function(f){
-    if(!cheap || f.price<cheap.price) cheap=f;
+    if(!cheap || f.stops.length<cheap.stops.length ||
+       (f.stops.length===cheap.stops.length && f.dur<cheap.dur)) cheap=f;
     if(!fast || f.dur<fast.dur) fast=f;
     if(!best || f.cost<best.cost) best=f;
   });
@@ -1306,48 +1303,44 @@ function renderDepartCompare(p){
   var relevant = (p.from==="SXM" || p.from==="SBH") && p.to!=="SBH" && p.to!=="SXM" && p.to!=="SFG";
   if(!relevant){ box.innerHTML=""; return; }
   var legs = state.roundTrip ? 2 : 1;
-  var ferryTotal = FERRY.oneWayEUR * legs * p.pax;
   var sxm = bestOf(generateFlights("SXM", p.to, p.dateOut || "sans-date"), p);
   var sbh = bestOf(generateFlights("SBH", p.to, p.dateOut || "sans-date"), p);
-  var sxmCheapTotal = displayPrice(sxm.cheap,p)*p.pax + ferryTotal;
-  var sbhCheapTotal = displayPrice(sbh.cheap,p)*p.pax;
-  var sxmBestTotal = displayPrice(sxm.best,p)*p.pax + ferryTotal;
-  var sbhBestTotal = displayPrice(sbh.best,p)*p.pax;
-  var saving = sbhCheapTotal - sxmCheapTotal;
-  function col(mode, title, sub, cheapTotal, bestTotal, bestDur, extra, liveP){
+  var sxmDur = sxm.best.dur + FERRY.doorToAirportMin*legs;
+  var sbhDur = sbh.best.dur;
+  function col(mode, title, sub, totalDur, best, extra, liveP){
     var current = (mode==="boat" && p.from==="SXM") || (mode==="sbh" && p.from==="SBH");
     return '<div class="depart-col'+(current?" current":"")+'">'+
       '<div class="rk">'+title+(current?" · affiché ci-dessous":"")+'</div>'+
-      '<div class="big">'+fmtEUR(cheapTotal)+'</div>'+
+      '<div class="big">'+fmtDur(totalDur)+'</div>'+
       '<div class="det">'+sub+'</div>'+
-      '<div class="det">Meilleur compromis d\'exemple : <b>'+fmtEUR(bestTotal)+'</b> · durée totale estimée '+fmtDur(bestDur)+extra+'</div>'+
+      '<div class="det">Meilleur compromis : <b>'+esc(best.airline)+'</b> · '+stopsLabel(best)+
+        ' · score '+best.score.toFixed(1).replace(".",",")+'/10'+extra+'</div>'+
       '<div class="fav-actions">'+
         (current ? "" : '<button type="button" class="btn-small primary" data-depart-switch="'+mode+'">Voir les vols '+(mode==="boat"?"depuis SXM":"depuis SBH")+'</button>')+
         '<a class="btn-small" href="'+googleFlightsUrl(liveP)+'" target="_blank" rel="noopener">Vrais prix en direct ↗</a>'+
       '</div></div>';
   }
   box.innerHTML =
-    '<section class="depart-compare" aria-label="Comparaison départ bateau SXM contre SBH">'+
-      '<h3>Bateau + SXM ou avion depuis SBH ?</h3>'+
-      '<p class="csub">Même destination ('+esc(AP[p.to].city)+'), mêmes dates, prix de vols <b>d\'exemple</b> des deux côtés. '+
-      'Côté bateau, on ajoute une <b>estimation</b> : billet ferry ~'+fmtEUR(FERRY.oneWayEUR)+' par personne et par traversée '+
-      '(ordre de grandeur relevé le 24 déc. 2026, taxi non inclus) et ~'+fmtDur(FERRY.doorToAirportMin)+' de porte-à-aéroport '+
-      '(traversée '+FERRY.crossingLabel+' + taxi + marge — estimation, pas un horaire de bateau). '+
-      'Vérifie les vrais prix avec les liens, et les horaires ferry chez Voyager / Great Bay Express.</p>'+
+    '<details class="depart-compare fold" aria-label="Comparaison départ bateau SXM contre SBH">'+
+      '<summary>Bateau + SXM ou avion depuis SBH ?</summary>'+
+      '<p class="csub">Même destination ('+esc(AP[p.to].city)+'), mêmes dates. <b>Aucun prix de vol inventé</b> : '+
+      'compare les durées ici, puis les prix réels avec les liens en direct. Côté bateau, ajoute le billet ferry '+
+      '(ordre de grandeur relevé : ~'+fmtEUR(FERRY.oneWayEUR)+' par personne et par traversée le 24 déc. 2026, taxi non inclus) '+
+      'et ~'+fmtDur(FERRY.doorToAirportMin)+' de porte-à-aéroport par trajet (traversée '+FERRY.crossingLabel+
+      ' + taxi + marge — estimation, pas un horaire de bateau).</p>'+
       '<div class="depart-grid">'+
         col("boat","⛴ Bateau → SXM (recommandé)",
-          "Vol le moins cher d\'exemple + ferry estimé, "+(state.roundTrip?"aller-retour":"aller simple")+", "+p.pax+" voyageur"+(p.pax>1?"s":""),
-          sxmCheapTotal, sxmBestTotal, sxm.best.dur + FERRY.doorToAirportMin*legs,
-          " (bateau et marge inclus, estimation)", {from:"SXM",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
+          "Durée totale estimée du meilleur compromis, bateau et marge inclus ("+(state.roundTrip?"aller-retour":"aller simple")+")",
+          sxmDur, sxm.best, " (bateau inclus, estimation)",
+          {from:"SXM",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
         col("sbh","✈ Depuis SBH (au cas où)",
-          "Vol le moins cher d\'exemple, petit avion inclus, "+(state.roundTrip?"aller-retour":"aller simple")+", "+p.pax+" voyageur"+(p.pax>1?"s":""),
-          sbhCheapTotal, sbhBestTotal, sbh.best.dur,
-          "", {from:"SBH",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
+          "Durée du meilleur compromis, petit avion inclus ("+(state.roundTrip?"aller-retour":"aller simple")+")",
+          sbhDur, sbh.best, "",
+          {from:"SBH",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
       '</div>'+
-      '<div class="verdict">'+(saving>0
-        ? "<b>Sur ces exemples, le bateau + SXM économise environ "+fmtEUR(saving)+"</b> sur le vol le moins cher, au prix d\'environ "+fmtDur(FERRY.doorToAirportMin*legs)+" de trajet en plus. C\'est pour ça que c\'est le départ par défaut."
-        : "<b>Sur ces exemples, SBH ressort au même niveau ou moins cher</b> une fois le ferry ajouté : ça arrive selon les dates, d\'où l\'option SBH gardée au cas où. Vérifie les vrais prix des deux côtés.")+
-      '</div></section>';
+      '<div class="verdict"><b>Le bateau + SXM est le départ par défaut</b> : le vol long-courrier depuis Juliana '+
+      'revient souvent moins cher qu\'au départ de SBH, au prix d\'environ '+fmtDur(FERRY.doorToAirportMin*legs)+
+      ' de trajet en plus. Vérifie les prix réels des deux côtés avant de choisir.</div></details>';
   Array.prototype.forEach.call(box.querySelectorAll("[data-depart-switch]"),function(b){
     b.addEventListener("click",function(){ setDepartMode(b.getAttribute("data-depart-switch"), true); });
   });
@@ -1404,9 +1397,14 @@ function openAlertBuilder(suggestedTarget){
   var p = currentParams();
   if(suggestedTarget){
     $("alertTarget").value = Math.max(30, Math.round(suggestedTarget/10)*10);
-  } else if(state.flights.length){
-    var cheap = Math.min.apply(null, state.flights.map(function(f){return displayPrice(f,p);}));
-    $("alertTarget").value = Math.max(30, Math.round(cheap*p.pax/10)*10);
+  } else if((p.from==="SXM"||p.from==="SBH") && (p.to==="CDG"||p.to==="ORY")){
+    /* Seule suggestion chiffrée : adossée au relevé réel (avril 2027 : 984 €,
+       plus bas 90 jours : 873 €, relevé du 27 déc. 2026), par personne. */
+    $("alertTarget").value = 900 * p.pax;
+  } else {
+    /* Aucun prix inventé : Yann règle sa cible après avoir vu les prix réels. */
+    $("alertTarget").value = "";
+    $("alertTarget").placeholder = "Vois les prix en direct, puis fixe ta cible";
   }
   $("alertBuilderMsg").textContent = "";
   $("alertCopyMsg").textContent = "";
@@ -1492,7 +1490,7 @@ function alertStatus(a){
 function renderAlerts(){
   var box = $("alertBox");
   if(!state.alerts.length){
-    box.innerHTML = '<div class="empty-note">Aucune alerte pour l\'instant. Cherche une destination avec tes dates, puis touche « 🔔 M\'avertir des meilleures opportunités » dans les résultats.</div>';
+    box.innerHTML = '<div class="empty-note">Aucune alerte pour l\'instant. Cherche une destination avec tes dates, puis touche « 🔔 M\'avertir » en haut.</div>';
     return;
   }
   var p = currentParams();
@@ -1568,36 +1566,6 @@ function renderSnapshot(){
   });
 }
 
-function renderPromo(p){
-  var box = $("promoBox");
-  var f = null;
-  state.flights.forEach(function(x){ if(x.promo && (!f || x.promo>f.promo)) f=x; });
-  if(!f){ box.innerHTML=""; return; }
-  var arr = arrivalInfo(f,p);
-  var price = displayPrice(f,p)*p.pax;
-  var old = price/(1-f.promo/100);
-  var via = viaCountries(f,p);
-  box.innerHTML =
-    '<section class="promo" aria-label="Promo du moment">'+
-      '<div class="kicker">Promo du moment — exemple</div>'+
-      '<div class="big"><span class="pct">−'+f.promo+' %</span>'+
-      '<span class="route-p">'+esc(AP[p.from].city)+' → '+esc(AP[p.to].city)+'</span></div>'+
-      '<p>'+esc(f.airline)+' · départ '+fmtClock(f.depMin)+', arrivée '+arr.clock+
-        (arr.dayOffset>0?" (+"+arr.dayOffset+" j)":"")+' · '+fmtDur(f.dur)+' · '+stopsLabel(f)+
-        (via.length?' · via '+via.join(", "):"")+' · score '+f.score.toFixed(1).replace(".",",")+'/10</p>'+
-      '<div class="prices"><span class="new">'+fmtEUR(price)+'</span>'+
-      '<span class="old">'+fmtEUR(old)+'</span>'+
-      '<span>'+(state.roundTrip?"aller-retour":"aller simple")+(p.pax>1?", "+p.pax+" voyageurs":"")+'</span></div>'+
-      '<div class="promo-actions"><button type="button" class="btn-promo" id="promoBtn">Voir ce vol</button>'+
-      '<a class="btn-promo-ghost" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Chercher une vraie promo en direct ↗</a></div>'+
-      '<div class="ex">Exemple : aucune promo officielle vérifiée n\'a été relevée sur ce trajet le 27 décembre 2026. Ce bloc n\'affichera une vraie promo que lorsqu\'elle sera sourcée.</div>'+
-    '</section>';
-  $("promoBtn").addEventListener("click",function(){
-    state.showAll = true;
-    selectFlight(f.id, "card");
-  });
-}
-
 function detailsHtml(f,p){
   var arr = arrivalInfo(f,p);
   var items = [];
@@ -1639,9 +1607,9 @@ function selectFlight(id, dest){
       '<p>'+esc(f.airline)+' · départ '+fmtClock(f.depMin)+', arrivée '+arr.clock+
         (arr.dayOffset>0?" (+"+arr.dayOffset+" j)":"")+' · '+fmtDur(f.dur)+' · '+stopsLabel(f)+
         ' · score '+f.score.toFixed(1).replace(".",",")+'/10</p>'+
-      '<p style="margin-top:6px">Prix d\'exemple, non réservable. Pour le vrai prix de ce trajet :</p>'+
+      '<p style="margin-top:6px">Itinéraire type, horaire indicatif, aucun prix inventé. Pour le vrai prix de ce trajet :</p>'+
       '<p style="margin-top:10px"><a class="btn-live" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Voir les vrais prix en direct ↗</a></p>'+
-    '</div><div class="total">'+fmtEUR(displayPrice(f,p)*p.pax)+'</div></div>';
+    '</div><div class="total">'+fmtDur(f.dur)+'</div></div>';
   if(dest==="card"){
     var card = document.querySelector('[data-id="'+id+'"]');
     if(card){ card.scrollIntoView({behavior:"smooth",block:"center"}); return; }
@@ -1705,7 +1673,7 @@ function initDates(){
 }
 function updateWeightRead(){
   var w = state.weightFast;
-  $("weightRead").textContent = "Prix "+(100-w)+" % · Rapidité "+w+" %";
+  $("weightRead").textContent = "Simplicité "+(100-w)+" % · Rapidité "+w+" %";
 }
 
 fillAirports();
@@ -1885,5 +1853,5 @@ $("alertCopy").addEventListener("click",function(){
 state.flights = generateFlights("SXM","CDG",$("dateOut").value);
 render();
 </script>
-</body>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script></body>
 </html>
