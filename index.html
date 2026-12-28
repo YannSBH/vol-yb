@@ -190,7 +190,13 @@
   }
   .track .stops{color:var(--muted);font-size:.85rem;font-weight:600}
   .track .stops.direct{color:var(--good);font-weight:800}
-  .pricebox{text-align:right;border-left:1px dashed var(--line);padding-left:18px}
+  .pricebox{text-align:right;border-left:1px dashed var(--line);padding-left:18px;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .price-range{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+  .price-range .from{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .price-src{font-size:.8rem;color:var(--muted)}
+  .price-src a{color:var(--accent);font-weight:700}
+  .price-none{font-weight:800;color:var(--muted)}
   .score{
     display:inline-block;font-weight:800;font-size:.85rem;background:var(--chip);color:var(--accent);
     border-radius:999px;padding:4px 11px;margin-bottom:6px;font-variant-numeric:tabular-nums;
@@ -424,7 +430,7 @@
     .summary3{grid-template-columns:1fr}
     .card-main{grid-template-columns:1fr}
     .pricebox{border-left:0;border-top:1px dashed var(--line);padding:14px 0 0;text-align:left;
-      display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      align-items:flex-start}
     .score{margin-bottom:0}
     .meta{margin-left:0;width:100%}
     .hero{padding:20px 16px}
@@ -432,7 +438,7 @@
     .endpoint .time{font-size:1.25rem}
   }
 </style>
-<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icon-192.png?v=4"></head>
+<link rel="manifest" href="manifest.webmanifest?v=5"><link rel="icon" href="icon-192.png?v=5"></head>
 <body>
 <div class="wrap">
 
@@ -447,10 +453,10 @@
     </svg>
     <div class="brand-row">
       <span class="brand">Vol<span class="brand-apos">'</span>YB</span>
-      <span class="badge-proto">Aucun prix inventé · vrais prix en direct</span>
+      <span class="badge-proto">Fourchettes de prix sourcées · relevées fin déc. 2026</span>
     </div>
     <h1>Le vol le moins long, au meilleur prix.</h1>
-    <p class="lede"><b>Bateau Saint-Barth → Saint-Martin, puis vol depuis SXM</b> (SBH en option). Choisis destination et dates : les vrais prix, réservables, s'ouvrent en direct.</p>
+    <p class="lede"><b>Bateau Saint-Barth → Saint-Martin, puis vol depuis SXM</b> (SBH en option). Choisis destination et dates : la fourchette de prix relevée s'affiche sur les cartes, et le prix exact, réservable, s'ouvre en direct.</p>
 
     <form class="search-card" id="searchForm">
       <div class="segmented" role="group" aria-label="Type de trajet">
@@ -507,6 +513,7 @@
           <button type="button" data-route="SXM-CDG">Paris</button>
           <button type="button" data-route="SXM-MIA">Miami</button>
           <button type="button" data-route="SXM-YUL">Montréal</button>
+          <button type="button" data-route="SXM-JFK">New York</button>
           <button type="button" data-route="SXM-SDQ">Saint-Domingue</button>
         </div>
       </div>
@@ -540,7 +547,7 @@
     <details class="fold" style="margin-top:14px">
       <summary>Affiner : escales, bagage, compromis durée / simplicité</summary>
 <h2>Ton compromis</h2>
-    <p>Glisse selon ce qui compte le plus pour toi : le score durée + escales et le classement « meilleur compromis » se recalculent aussitôt. Le prix, lui, se compare en direct sur Google Flights — Vol'YB n'invente aucun tarif.</p>
+    <p>Glisse selon ce qui compte le plus pour toi : le score durée + escales et le classement « meilleur compromis » se recalculent aussitôt. Le prix affiché sur les cartes est une fourchette relevée, sourcée et datée — jamais un tarif inventé ; le prix exact se compare en direct sur Google Flights.</p>
     <div class="slider-row">
       <div class="lab">Simplicité<small>le moins d'escales d'abord</small></div>
       <input type="range" id="weightRange" min="0" max="100" value="50" aria-label="Poids de la simplicité contre la rapidité" />
@@ -595,6 +602,15 @@
   </details>
 
   <details class="fold">
+    <summary>💶 Fourchettes de prix relevées — sources et dates</summary>
+  <section class="panel" aria-label="Fourchettes de prix relevées, sources et dates">
+    <h2>Fourchettes de prix relevées</h2>
+    <p class="intro">Prix habituels en classe économique, par personne. Sources consultées le 28 décembre 2026 ; la date affichée pour chacune est sa dernière mise à jour indiquée, ou la date du relevé. « Moins cher trouvé » = meilleur tarif vu par la source au moment du relevé, pas une promo garantie. Les prix bougent vite selon les dates : vérifie toujours le prix exact en direct avant de réserver.</p>
+    <div id="priceSourcesBox"></div>
+  </section>
+  </details>
+
+  <details class="fold">
     <summary>⛴ Bateau Gustavia ⇄ Saint-Martin et îles-porte depuis SBH</summary>
   <section class="gateways" aria-label="Destinations directes depuis Saint-Barthélemy">
     <h2>Le plan par défaut : bateau jusqu'à Saint-Martin, vol depuis SXM</h2>
@@ -627,6 +643,7 @@
       <button type="button" data-pin="SXM-MIA">⛴+✈ SXM → Miami</button>
       <button type="button" data-pin="SXM-YUL">⛴+✈ SXM → Montréal</button>
       <button type="button" data-pin="SXM-SDQ">⛴+✈ SXM → Saint-Domingue</button>
+      <button type="button" data-pin="SXM-JFK">⛴+✈ SXM → New York</button>
       <button type="button" data-pin="SBH-CDG">SBH → Paris (au cas où)</button>
     </div>
     <div id="favBox"></div>
@@ -674,14 +691,14 @@
   </details>
 
   <footer>
-    <b>Vol'YB — aucun prix inventé.</b> Les cartes classent des itinéraires types par durée et escales, sans tarif : un prix d'exemple trop bas est introuvable à la réservation. Les seuls prix affichés sont réels et datés (relevé Paris ⇄ Saint-Barth, billet ferry). Aucune promo n'est affichée tant qu'elle n'est pas vérifiée et sourcée. « M'avertir » passe par Yanux dans le chat, avec le texte copié.
+    <b>Vol'YB — des fourchettes réalistes, jamais un prix inventé.</b> Les cartes classent des itinéraires types par durée et escales, et affichent, quand une source fiable existe, la fourchette de prix habituelle du trajet avec le moins cher trouvé, la source et la date du relevé (KAYAK.fr fin décembre 2026 pour Paris, Miami, Montréal, New York et Saint-Domingue depuis SXM ; Fareaway le 27 décembre 2026 pour Saint-Barth ⇄ Paris). C'est un repère de budget, pas le prix garanti d'un horaire : le tarif réservable est en direct sur Google Flights. Sans relevé fiable, aucun prix n'est affiché. Aucune promo d'exemple. « M'avertir » passe par Yanux dans le chat, avec le texte copié.
   </footer>
 </div>
 
 <script>
 "use strict";
 
-/* ---------------- Itinéraires types (sans prix inventé) ---------------- */
+/* ---------------- Itinéraires types (fourchettes sourcées, aucun prix inventé) ---------------- */
 var AIRPORTS = [
   {code:"SBH", city:"Saint-Barthélemy", name:"Gustave III", tz:-4, lat:17.90, lon:-62.84},
   {code:"SXM", city:"Saint-Martin", name:"Princess Juliana", tz:-4, lat:18.04, lon:-63.11},
@@ -747,6 +764,159 @@ var REAL_SNAPSHOT = {
   low90: 873
 };
 
+/* ---------------- Fourchettes de prix sourcées et datées ----------------
+   Pages consultées le 28 décembre 2026 ; la date affichée est la dernière
+   mise à jour indiquée par la source (KAYAK.fr) ou la date du relevé.
+   rt = aller-retour, ow = aller simple, par personne, classe économique.
+   low-high = "prix habituels" de la source ; cheapest = moins cher trouvé
+   par la source au moment du relevé. Ce sont des repères de budget pour le
+   TRAJET, pas le prix d'un horaire précis ni une promo : le prix exact et
+   réservable reste celui affiché en direct (Google Flights).
+   Sans entrée ici, aucun prix n'est affiché sur la carte. */
+var PRICE_RANGES = {
+  "SXM-CDG":{routeLabel:"Saint-Martin (SXM) ⇄ Paris (CDG / Orly)",
+    rt:{low:846, high:1317, cheapest:709}, ow:{low:578, high:906, cheapest:376},
+    source:"KAYAK.fr", dateKind:"page mise à jour le", date:"25 décembre 2026",
+    url:"https://www.kayak.fr/vols/Simpson-Bay-Saint-Martin-Princess-Juliana--SXM/Paris-PAR"},
+  "SXM-MIA":{routeLabel:"Saint-Martin (SXM) ⇄ Miami (MIA)",
+    rt:{low:340, high:480, cheapest:316}, ow:{low:244, high:454, cheapest:203},
+    source:"KAYAK.fr", dateKind:"page mise à jour le", date:"25 décembre 2026",
+    url:"https://www.kayak.fr/vols/Simpson-Bay-Saint-Martin-Princess-Juliana--SXM/Miami-MIA"},
+  "SXM-YUL":{routeLabel:"Saint-Martin (SXM) ⇄ Montréal (YUL)",
+    rt:{low:443, high:666, cheapest:371}, ow:{cheapest:196},
+    source:"KAYAK.fr", dateKind:"page mise à jour le", date:"22 décembre 2026",
+    url:"https://www.kayak.fr/vols/Simpson-Bay-Aeroport-de-Saint-Martin-Princess-Juliana--SXM/Montreal-Aeroport-international-Pierre-Elliott-Trudeau-YUL"},
+  "SXM-JFK":{routeLabel:"Saint-Martin (SXM) ⇄ New York (JFK)",
+    rt:{low:334, high:529, cheapest:260}, ow:{low:298, high:701, cheapest:177},
+    source:"KAYAK.fr", dateKind:"page mise à jour le", date:"25 décembre 2026",
+    url:"https://www.kayak.fr/vols/Simpson-Bay-Aeroport-de-Saint-Martin-Princess-Juliana--SXM/New-York-Aeroport-John-F--Kennedy-JFK"},
+  "SXM-SDQ":{routeLabel:"Saint-Martin (SXM) ⇄ Saint-Domingue (SDQ), direct Arajet ou via Panama",
+    rt:{low:290, high:406, cheapest:314}, ow:{low:181, high:268, cheapest:194},
+    source:"KAYAK.fr", dateKind:"page mise à jour le", date:"22 décembre 2026",
+    url:"https://www.kayak.fr/vols/Simpson-Bay-Aeroport-de-Saint-Martin-Princess-Juliana--SXM/Saint-Domingue-Aeroport-Intl-Las-Americas-SDQ"},
+  "SBH-CDG":{routeLabel:"Saint-Barth (SBH) ⇄ Paris, via une île-porte",
+    rt:{low:984, high:1972, cheapest:873, cheapestLabel:"plus bas observé sur 90 jours"},
+    ow:null,
+    note:"Mois relevés de décembre 2026 à juillet 2027 : avril 2027 à 984 €, décembre 2026 à 1 972 € (pleine saison). Détail par mois dans l'encadré calendrier ci-dessous.",
+    source:"Fareaway", date:"27 décembre 2026",
+    url:"https://fareaway.io/cheap-flights-to/saint-barthelemy/"},
+  "SBH-SXM":{routeLabel:"Saint-Barth (SBH) ⇄ Saint-Martin (SXM), petit avion",
+    rt:{cheapest:298, approx:true,
+        source:"Winair, via St Barth Experience", date:"18 décembre 2026",
+        url:"https://stbarthexperience.com/fr/blog/saint-barth-saint-martin-anguilla-ou-turks-and-caicos"},
+    ow:{cheapest:189, approx:true,
+        source:"calendrier Winair, via saintbarth.com", date:"14 décembre 2026",
+        url:"https://www.saintbarth.com/fr/noel-nouvel-an-derniere-minute/"},
+    source:"Winair", date:"décembre 2026",
+    url:"https://www.saintbarth.com/fr/noel-nouvel-an-derniere-minute/"}
+};
+/* Paris Orly partage le relevé SXM ⇄ Paris (tous aéroports parisiens) */
+PRICE_RANGES["SXM-ORY"] = PRICE_RANGES["SXM-CDG"];
+PRICE_RANGES["SBH-ORY"] = PRICE_RANGES["SBH-CDG"];
+var PRICE_DESTS = {CDG:1, ORY:1, MIA:1, YUL:1, JFK:1, SDQ:1};
+
+/* Fourchette applicable à la recherche, ou null si aucun relevé fiable.
+   Depuis SBH vers Miami/Montréal/New York/Saint-Domingue, il n'y a pas de
+   relevé du trajet complet : on montre la fourchette du vol depuis SXM,
+   étiquetée comme telle, bateau ou petit avion en plus. */
+function priceInfoFor(p){
+  var entry = PRICE_RANGES[p.from+"-"+p.to] || PRICE_RANGES[p.to+"-"+p.from];
+  if(entry) return {entry:entry, viaSxm:false};
+  var other = p.from==="SBH" ? p.to : (p.to==="SBH" ? p.from : null);
+  if(other && PRICE_DESTS[other]){
+    return {entry:PRICE_RANGES["SXM-"+other], viaSxm:true};
+  }
+  return null;
+}
+function priceDataFor(info){
+  var entry = info.entry;
+  var data = state.roundTrip ? entry.rt : entry.ow;
+  var repere = false;
+  if(!data){ data = entry.rt; repere = true; }
+  return {data:data, repere:repere,
+          source:data.source||entry.source, date:data.date||entry.date,
+          dateKind:data.dateKind||entry.dateKind||"relevé le",
+          url:data.url||entry.url};
+}
+function priceRangeText(p){
+  if(p.cls && p.cls!=="eco")
+    return "Fourchette relevée en classe économique seulement : pas de relevé "+CLASS_LABEL[p.cls].toLowerCase()+" pour ce trajet.";
+  var info = priceInfoFor(p);
+  if(!info) return "Pas de relevé de prix fiable pour ce trajet : aucun prix affiché, vérifie en direct.";
+  var d = priceDataFor(info), data = d.data;
+  var kind = d.repere ? "repère aller-retour" : (state.roundTrip ? "aller-retour" : "aller simple");
+  var range = data.low ? fmtEUR(data.low)+" – "+fmtEUR(data.high)
+                       : "dès "+(data.approx?"~":"")+fmtEUR(data.cheapest);
+  var txt = range+" ("+kind+" par personne, éco";
+  if(data.low && data.cheapest)
+    txt += " ; "+(data.cheapestLabel||"moins cher trouvé")+" "+fmtEUR(data.cheapest);
+  txt += ") — "+info.entry.routeLabel+", source "+d.source+", "+d.dateKind+" "+d.date+" (consultée le 28 décembre 2026).";
+  if(info.viaSxm)
+    txt += " Vol depuis SXM uniquement : ajoute le bateau (~70 € par traversée, relevé le 24 décembre 2026) ou le petit avion SBH ⇄ SXM (aller dès ~189 €, Winair relevé le 14 décembre 2026).";
+  return txt;
+}
+function priceRangeHtml(p){
+  if(p.cls!=="eco"){
+    return '<div class="price-none">Pas de relevé '+esc(CLASS_LABEL[p.cls].toLowerCase())+'</div>'+
+      '<div class="price-sub">La fourchette relevée vaut pour la classe économique. Prix exact en direct ci-dessous.</div>';
+  }
+  var info = priceInfoFor(p);
+  if(!info){
+    return '<div class="price-none">Pas de relevé fiable pour ce trajet</div>'+
+      '<div class="price-sub">Aucun prix affiché plutôt qu\'un prix inventé. Le tarif réservable est en direct :</div>';
+  }
+  var d = priceDataFor(info), data = d.data, entry = info.entry;
+  var kind = d.repere ? "Repère aller-retour" : (state.roundTrip ? "Aller-retour" : "Aller simple");
+  var big = data.low
+    ? fmtEUR(data.low)+' <span class="from">–</span> '+fmtEUR(data.high)
+    : '<span class="from">dès</span> '+(data.approx?"~":"")+fmtEUR(data.cheapest);
+  var sub = kind+" / pers. · éco"+(data.low ? " · prix habituels" : " · moins cher trouvé");
+  if(data.low && data.cheapest)
+    sub += "<br>"+esc(data.cheapestLabel||"Moins cher trouvé")+" : "+fmtEUR(data.cheapest);
+  if(p.pax>1 && data.low)
+    sub += "<br>Pour "+p.pax+" voyageurs : "+fmtEUR(data.low*p.pax)+" – "+fmtEUR(data.high*p.pax);
+  if(entry.note) sub += "<br>"+esc(entry.note);
+  if(info.viaSxm)
+    sub += "<br>Vol depuis SXM uniquement : + bateau ~70 €/traversée ou petit avion SBH ⇄ SXM dès ~189 € l\'aller.";
+  return '<div class="price-range">'+big+'</div>'+
+    '<div class="price-sub">'+esc(entry.routeLabel)+"<br>"+sub+
+    "<br>Fourchette du trajet, pas le prix garanti de cet horaire.</div>"+
+    '<div class="price-src">Source : <a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+
+    esc(d.source)+" · "+esc(d.dateKind)+" "+esc(d.date)+" ↗</a></div>";
+}
+function renderPriceSources(){
+  var box = $("priceSourcesBox");
+  if(!box) return;
+  var keys = ["SXM-CDG","SXM-MIA","SXM-YUL","SXM-JFK","SXM-SDQ","SBH-CDG","SBH-SXM"];
+  box.innerHTML = '<div class="fav-grid">'+keys.map(function(k){
+    var e = PRICE_RANGES[k], rt = e.rt, ow = e.ow;
+    function line(label, data){
+      if(!data) return "";
+      var v = data.low ? fmtEUR(data.low)+" – "+fmtEUR(data.high)+
+              (data.cheapest ? " · moins cher trouvé "+fmtEUR(data.cheapest) : "")
+            : "dès "+(data.approx?"~":"")+fmtEUR(data.cheapest);
+      return '<div class="note"><b>'+label+" :</b> "+v+"</div>";
+    }
+    function srcLine(label, data){
+      if(!data || !data.source) return "";
+      return '<div class="note">Source '+label+' : <a href="'+esc(data.url)+'" target="_blank" rel="noopener">'+
+        esc(data.source)+" · relevé le "+esc(data.date)+" ↗</a></div>";
+    }
+    var separate = (rt && rt.source) || (ow && ow.source);
+    return '<div class="fav-card"><div class="rt">'+esc(e.routeLabel)+"</div>"+
+      line("Aller-retour / pers.", rt)+line("Aller simple / pers.", ow)+
+      (e.note?'<div class="note">'+esc(e.note)+"</div>":"")+
+      (separate ? srcLine("aller-retour", rt)+srcLine("aller simple", ow)
+                : '<div class="note">Source : <a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+
+                  esc(e.source)+" · "+esc(e.dateKind||"relevé le")+" "+esc(e.date)+" ↗</a></div>")+
+      "</div>";
+  }).join("")+
+  '<div class="fav-card"><div class="rt">Bateau Gustavia ⇄ Saint-Martin</div>'+
+  '<div class="note"><b>Aller adulte :</b> 75 $ (environ 70 €), Great Bay Express, traversée du 13 janvier 2027 relevée le 24 décembre 2026. Horaires et tarifs à confirmer chez la compagnie.</div>'+
+  '<div class="note">Liens des compagnies dans l\'encadré bateau ci-dessous.</div></div></div>'+
+  '<p class="intro" style="margin-top:12px">Depuis Saint-Barth vers Miami, Montréal, New York ou Saint-Domingue, aucun relevé fiable du trajet complet : les cartes montrent la fourchette du vol depuis SXM, étiquetée comme telle, avec le bateau ou le petit avion en plus. Pour tout autre trajet sans relevé, aucun prix n\'est affiché — seulement le bouton prix réel en direct.</p>';
+}
+
 /* ---------------- Préparation source en direct ----------------
    Le jour où une source avec clé est branchée (Duffel, Amadeus…), ses offres
    passent par normalizeOffers() puis remplacent les itinéraires types dans
@@ -790,8 +960,10 @@ function googleFlightsMonthUrl(month){
 
 /* Itinéraires types détaillés pour les trajets fréquents depuis Saint-Barth.
    dep = heure locale "HH:MM", dur = minutes totales, stops = codes d'escale.
-   AUCUN prix ici : les tarifs d'exemple donnaient des aller-retours introuvables
-   (ex. 190 €). Les vrais prix viennent de Google Flights / du relevé daté. */
+   AUCUN prix par itinéraire ici : les tarifs d'exemple donnaient des
+   aller-retours introuvables (ex. 190 €). Le prix affiché sur les cartes est
+   la fourchette sourcée et datée du trajet (PRICE_RANGES), et le prix exact
+   vient de Google Flights en direct. */
 var CURATED = {
   "SBH-CDG":[
     {airline:"Winair + Air France", dep:"13:10", dur:635, stops:["SXM"], bag:true},
@@ -1107,7 +1279,7 @@ function render(){
   $("liveLink").href = googleFlightsUrl(p);
   $("liveHint").textContent = "Ouvre Google Flights sur "+AP[p.from].city+" → "+AP[p.to].city+
     (p.dateOut ? " le "+new Date(p.dateOut+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) : "")+
-    " : prix réels du moment, réservables. Les cartes ci-dessous classent des itinéraires types par durée et escales, sans aucun prix inventé.";
+    " : prix réels du moment, réservables. Les cartes ci-dessous classent des itinéraires types par durée et escales, avec la fourchette de prix relevée et datée quand une source fiable existe — sinon aucun prix.";
 
   /* Rappel de la contrainte Saint-Barth sur ce trajet précis */
   var gwNote = $("gatewayNote");
@@ -1145,7 +1317,7 @@ function render(){
   $("resultsSub").textContent =
     (state.showAll
       ? visible.length+" itinéraires types analysés · "
-      : display.length+" itinéraires les plus avantageux sur "+visible.length+" analysés, y compris via d'autres pays · aucun prix inventé · ")+dateTxt+
+      : display.length+" itinéraires les plus avantageux sur "+visible.length+" analysés, y compris via d'autres pays · fourchettes sourcées · ")+dateTxt+
     (state.roundTrip && p.dateBack ? " → retour le "+new Date(p.dateBack+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) : "")+
     " · "+p.pax+" voyageur"+(p.pax>1?"s":"")+" · "+CLASS_LABEL[p.cls];
 
@@ -1210,8 +1382,9 @@ function render(){
         '</div>'+
         '<div class="pricebox">'+
           '<span class="score">Score '+f.score.toFixed(1).replace(".",",")+' / 10</span>'+
-          '<a class="btn-live btn-live-card" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Prix réel en direct ↗</a>'+
-          '<div class="price-sub">Itinéraire type, horaire indicatif.<br>Aucun prix inventé : le tarif réservable est sur Google Flights.</div>'+
+          priceRangeHtml(p)+
+          '<a class="btn-live btn-live-card" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Prix exact en direct ↗</a>'+
+          '<div class="price-sub">Itinéraire type, horaire indicatif.</div>'+
         '</div>'+
       '</div>'+
       '<div class="card-actions">'+
@@ -1266,7 +1439,7 @@ function renderCompare(visible, p){
     '<details class="compare fold" aria-label="Comparaison des meilleurs compromis">'+
       '<summary>Comparer les '+top.length+' meilleurs compromis</summary>'+
       '<p class="csub">Selon ton curseur simplicité '+ (100-state.weightFast) +' % · rapidité '+state.weightFast+
-        ' %. Horaires indicatifs, aucun prix inventé : le bouton vert donne les vrais prix.</p>'+
+        ' %. Horaires indicatifs ; la fourchette est celle du trajet, sourcée et datée, le bouton vert donne le prix exact.</p>'+
       '<div class="compare-grid">'+top.map(function(f,i){
         var arr = arrivalInfo(f,p);
         var via = viaCountries(f,p);
@@ -1275,7 +1448,8 @@ function renderCompare(visible, p){
           '<div class="al">'+esc(f.airline)+'</div>'+
           '<dl>'+
             '<div><dt>Score</dt><dd>'+f.score.toFixed(1).replace(".",",")+' / 10</dd></div>'+
-            '<div><dt>Prix réel</dt><dd><a href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">en direct ↗</a></dd></div>'+
+            '<div><dt>Fourchette relevée</dt><dd>'+esc(priceRangeText(p))+'</dd></div>'+
+            '<div><dt>Prix exact</dt><dd><a href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">en direct ↗</a></dd></div>'+
             '<div><dt>Durée</dt><dd'+(f.dur===minDur?' class="win"':"")+'>'+fmtDur(f.dur)+'</dd></div>'+
             '<div><dt>Horaires</dt><dd>'+fmtClock(f.depMin)+' → '+arr.clock+(arr.dayOffset>0?" +"+arr.dayOffset+" j":"")+'</dd></div>'+
             '<div><dt>Escales</dt><dd>'+(f.stops.length?f.stops.map(function(c){return AP[c].city;}).join(", "):"Direct")+'</dd></div>'+
@@ -1315,6 +1489,7 @@ function renderDepartCompare(p){
       '<div class="det">'+sub+'</div>'+
       '<div class="det">Meilleur compromis : <b>'+esc(best.airline)+'</b> · '+stopsLabel(best)+
         ' · score '+best.score.toFixed(1).replace(".",",")+'/10'+extra+'</div>'+
+      '<div class="det"><b>Fourchette :</b> '+esc(priceRangeText(liveP))+'</div>'+
       '<div class="fav-actions">'+
         (current ? "" : '<button type="button" class="btn-small primary" data-depart-switch="'+mode+'">Voir les vols '+(mode==="boat"?"depuis SXM":"depuis SBH")+'</button>')+
         '<a class="btn-small" href="'+googleFlightsUrl(liveP)+'" target="_blank" rel="noopener">Vrais prix en direct ↗</a>'+
@@ -1323,8 +1498,8 @@ function renderDepartCompare(p){
   box.innerHTML =
     '<details class="depart-compare fold" aria-label="Comparaison départ bateau SXM contre SBH">'+
       '<summary>Bateau + SXM ou avion depuis SBH ?</summary>'+
-      '<p class="csub">Même destination ('+esc(AP[p.to].city)+'), mêmes dates. <b>Aucun prix de vol inventé</b> : '+
-      'compare les durées ici, puis les prix réels avec les liens en direct. Côté bateau, ajoute le billet ferry '+
+      '<p class="csub">Même destination ('+esc(AP[p.to].city)+'), mêmes dates. <b>Fourchettes sourcées et datées</b>, jamais un prix inventé : '+
+      'compare les durées et les fourchettes ici, puis les prix exacts avec les liens en direct. Côté bateau, ajoute le billet ferry '+
       '(ordre de grandeur relevé : ~'+fmtEUR(FERRY.oneWayEUR)+' par personne et par traversée le 24 déc. 2026, taxi non inclus) '+
       'et ~'+fmtDur(FERRY.doorToAirportMin)+' de porte-à-aéroport par trajet (traversée '+FERRY.crossingLabel+
       ' + taxi + marge — estimation, pas un horaire de bateau).</p>'+
@@ -1332,15 +1507,15 @@ function renderDepartCompare(p){
         col("boat","⛴ Bateau → SXM (recommandé)",
           "Durée totale estimée du meilleur compromis, bateau et marge inclus ("+(state.roundTrip?"aller-retour":"aller simple")+")",
           sxmDur, sxm.best, " (bateau inclus, estimation)",
-          {from:"SXM",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
+          {from:"SXM",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack,pax:p.pax,cls:p.cls})+
         col("sbh","✈ Depuis SBH (au cas où)",
           "Durée du meilleur compromis, petit avion inclus ("+(state.roundTrip?"aller-retour":"aller simple")+")",
           sbhDur, sbh.best, "",
-          {from:"SBH",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack})+
+          {from:"SBH",to:p.to,dateOut:p.dateOut,dateBack:p.dateBack,pax:p.pax,cls:p.cls})+
       '</div>'+
       '<div class="verdict"><b>Le bateau + SXM est le départ par défaut</b> : le vol long-courrier depuis Juliana '+
       'revient souvent moins cher qu\'au départ de SBH, au prix d\'environ '+fmtDur(FERRY.doorToAirportMin*legs)+
-      ' de trajet en plus. Vérifie les prix réels des deux côtés avant de choisir.</div></details>';
+      ' de trajet en plus. Compare les fourchettes ci-dessus, puis vérifie les prix exacts des deux côtés avant de choisir.</div></details>';
   Array.prototype.forEach.call(box.querySelectorAll("[data-depart-switch]"),function(b){
     b.addEventListener("click",function(){ setDepartMode(b.getAttribute("data-depart-switch"), true); });
   });
@@ -1389,7 +1564,8 @@ function refreshAlertBuilder(){
     "Aller le <b>"+esc(fmtDateFr(p.dateOut))+"</b>"+
     (state.roundTrip && p.dateBack ? ", retour le <b>"+esc(fmtDateFr(p.dateBack))+"</b>" : ", aller simple")+
     " · "+p.pax+" voyageur"+(p.pax>1?"s":"")+" · "+CLASS_LABEL[p.cls]+
-    ". Règle ton prix cible : Yanux te préviendra des meilleures opportunités, surtout sous cette cible.";
+    ". Règle ton prix cible : Yanux te préviendra des meilleures opportunités, surtout sous cette cible."+
+    "<br><b>Repère :</b> "+esc(priceRangeText(p));
   $("alertLive").href = googleFlightsUrl(p);
   $("alertText").value = alertTextFor(currentAlertDraft(target));
 }
@@ -1401,6 +1577,12 @@ function openAlertBuilder(suggestedTarget){
     /* Seule suggestion chiffrée : adossée au relevé réel (avril 2027 : 984 €,
        plus bas 90 jours : 873 €, relevé du 27 déc. 2026), par personne. */
     $("alertTarget").value = 900 * p.pax;
+  } else if(p.cls==="eco" && priceInfoFor(p)){
+    /* Cible proposée = bas de la fourchette habituelle relevée (ou moins
+       cher trouvé), par personne, hors bateau / petit avion. */
+    var info = priceInfoFor(p), d = priceDataFor(info);
+    var base = d.data.low || d.data.cheapest;
+    $("alertTarget").value = Math.round(base*p.pax/10)*10;
   } else {
     /* Aucun prix inventé : Yann règle sa cible après avoir vu les prix réels. */
     $("alertTarget").value = "";
@@ -1484,6 +1666,18 @@ function alertStatus(a){
         " (relevé réel du "+REAL_SNAPSHOT.asOfLabel+").";
     return "Cible au-dessus du meilleur mois relevé (avril 2027, "+fmtEUR(984)+
       ") : réaliste si les prix restent proches du relevé du "+REAL_SNAPSHOT.asOfLabel+".";
+  }
+  var info = (a.cls==="eco" || !a.cls) ? priceInfoFor({from:a.from,to:a.to,cls:"eco"}) : null;
+  if(info){
+    var d = priceDataFor(info), per = a.price/(a.pax||1);
+    var ref = d.data.low || d.data.cheapest;
+    if(per < (d.data.cheapest||ref))
+      return "Cible sous le moins cher trouvé ("+fmtEUR(d.data.cheapest)+" par personne, "+d.source+
+        ", "+d.dateKind+" "+d.date+") : ambitieux, à surveiller en direct.";
+    if(per <= ref)
+      return "Cible au bas de la fourchette habituelle relevée ("+priceRangeText({from:a.from,to:a.to,cls:"eco",pax:1})+")";
+    return "Cible dans ou au-dessus de la fourchette habituelle relevée ("+
+      priceRangeText({from:a.from,to:a.to,cls:"eco",pax:1})+")";
   }
   return "Pas de relevé réel pour ce trajet : la cible se vérifie sur les prix en direct, via le lien ci-contre.";
 }
@@ -1607,7 +1801,8 @@ function selectFlight(id, dest){
       '<p>'+esc(f.airline)+' · départ '+fmtClock(f.depMin)+', arrivée '+arr.clock+
         (arr.dayOffset>0?" (+"+arr.dayOffset+" j)":"")+' · '+fmtDur(f.dur)+' · '+stopsLabel(f)+
         ' · score '+f.score.toFixed(1).replace(".",",")+'/10</p>'+
-      '<p style="margin-top:6px">Itinéraire type, horaire indicatif, aucun prix inventé. Pour le vrai prix de ce trajet :</p>'+
+      '<p style="margin-top:6px"><b>Fourchette relevée :</b> '+esc(priceRangeText(p))+'</p>'+
+      '<p style="margin-top:6px">Itinéraire type, horaire indicatif. Pour le prix exact et réservable de ce trajet :</p>'+
       '<p style="margin-top:10px"><a class="btn-live" href="'+googleFlightsUrl(p)+'" target="_blank" rel="noopener">Voir les vrais prix en direct ↗</a></p>'+
     '</div><div class="total">'+fmtDur(f.dur)+'</div></div>';
   if(dest==="card"){
@@ -1680,6 +1875,7 @@ fillAirports();
 initDates();
 updateWeightRead();
 renderSnapshot();
+renderPriceSources();
 renderFavorites();
 renderAlerts();
 
